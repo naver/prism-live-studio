@@ -3,7 +3,8 @@
 
 ## Versions
 
-- [6.0.5](#605) — Latest
+- [6.0.5 Hotfix](#605-hotfix) — Latest
+- [6.0.5](#605)
 - [6.0.4](#604)
 - [6.0.3 Beta](#603-beta)
 - [6.0.2 Beta](#602-beta)
@@ -17,6 +18,19 @@
 - The standalone PRISM Lens app will remain installed, but its previous capture-device connection method is not supported in PRISM Live Studio v6.0. To use Lens effects such as face retouching, add a Lens Filter to a camera source within PRISM Live Studio and configure the effects again.
 - PRISM Live Studio v6.0 introduces a new interface and workflow. Allow time to review your migrated scenes, configure Lens effects, and test your streaming setup before your next broadcast.
 - If needed, you can reinstall the previous version from the PRISM website.
+
+## 6.0.5 Hotfix
+
+### Downloads
+
+- [PRISM Live Studio 6.0.5 Hotfix for Windows](https://resource-prismlive.pstatic.net/202612012029/PrismLiveStudio_Setup_x64_6.0.5.141.exe)
+
+### Hotfix Changes
+
+- Fixed a potential crash on startup when loading a scene containing a browser source.
+- Fixed a potential crash when receiving new messages or ending a stream after closing the chat window.
+- Improved overall application stability.
+
 
 ## 6.0.5
 
