@@ -312,3 +312,13 @@ PRISM Live Studio 6.0.0 Beta is based on OBS Studio 32.2.2 and is currently avai
 - [Github issues](https://github.com/naver/prismlivestudio/issues)  
 - [GitBook](https://guide.prismlive.com/)  
 - If you have any question, please contact us by [mail:prismlive@navercorp.com](mailto://prismlive@navercorp.com)
+
+## Source and distribution
+
+PRISM Live Studio is licensed under the GNU General Public License version 2. See [COPYING](COPYING).
+
+Some bundled third-party plugins have been modified for PRISM Live Studio (last modified: 2026-12-17).
+
+The application overlay, libraries and plugins are under `src/prism-live-studio/`. Changes to pinned OBS sources are distributed as patches in `src/prism-live-studio/patches/`.
+
+OBS Studio and bundled third-party components retain their respective license notices. See [COPYING](COPYING), the [third-party notice index](LICENSES), [COPYING at the pinned OBS Studio revision](https://github.com/obsproject/obs-studio/blob/72e86655715d9a25d69ce446aa4dd44ba58e10d2/COPYING) and the licenses accompanying individual components, including the [Spout plugin](src/prism-live-studio/plugins/sources/win-spout2/LICENSE) and the [Spout2 SDK](src/prism-live-studio/plugins/sources/win-spout2/data/LICENSE-Spout2.txt).
