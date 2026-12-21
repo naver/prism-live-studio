@@ -1,0 +1,88 @@
+@OBSThemeMeta {
+    name: 'PRISM';
+    id: 'com.obsproject.Yami.Prism';
+    extends: 'com.obsproject.Yami.Grey';
+    author: 'Prism';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    --grey1: #666666;
+    --grey2: #555555;
+    --grey3: #444444;
+    --grey4: #373737;
+    --grey5: #333333;
+    --grey6: #2d2d2d;
+    --grey7: #272727;
+    --grey8: #151515;
+    
+    --primary: #4f522a;
+    --primary_light: #777c2d;
+    --primary_lighter: #effc35;
+    --primary_dark: #7a7f34;
+    --primary_darker: #7a7f34;
+    --blue2: var(--primary_lighter);
+    --warning: #effc35;
+    --danger: #c34151;
+
+    --bg_window: #272727;
+    --bg_base: #1e1e1f;
+    --bg_preview: #151515;
+
+    --text: #ffffff;
+    --text_light: #ffffff;
+    --text_muted: #bababa;
+
+    --text_disabled: #666666;
+    --text_inactive: #bababa;
+
+    --highlight_color: var(--primary_lighter);
+    --border_highlight: var(--primary_lighter);
+    --border_color: #111111;
+
+    --input_bg: #333333;
+    --input_bg_hover: #373737;
+    --input_bg_focus: #222222;
+
+    --spacing_input: var(--spacing_base);
+    --input_border: #222222;
+    --input_border_hover: #555555;
+    --input_border_focus: var(--primary_lighter);
+
+    --button_bg: #444444;
+    --button_bg_hover: #555555;
+    --button_bg_down: #2d2d2d;
+    --button_bg_disabled: var(--grey6);
+    --button_border: var(--button_bg);
+    --button_border_hover: var(--button_bg_hover);
+    --button_border_focus: var(--primary_lighter);
+
+    --list_item_bg_selected: #444444;
+    --list_item_bg_hover: #373737;
+
+    --tab_bg: #444444;
+    --tab_bg_hover: #373737;
+    --tab_bg_down: #4F522A;
+    --tab_bg_disabled: #333333;
+    --tab_border: #111111;
+    --tab_border_hover: #555555;
+    --tab_border_focus: var(--primary_lighter);
+    --tab_border_selected: #effc35;
+
+    --separator_hover: var(--black1);
+
+    --scrollbar_bg: #272727;
+    --scrollbar_handle: #444444;
+    --scrollbar_hover: #555555;
+    --scrollbar_down: #2d2d2d;
+    --scrollbar_border: #272727;
+    --palette_link: #476bd7;
+    --palette_linkVisited: #476bd7;
+    --border_radius: 3px;
+}
+
+QTabBar::tab:selected:hover {
+    background-color: #777c2d;
+    border-color: #effc35;
+    color: var(--text);
+}

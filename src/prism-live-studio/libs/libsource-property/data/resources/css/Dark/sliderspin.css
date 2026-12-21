@@ -1,0 +1,4 @@
+SliderSpin QSlider::sub-page:horizontal:disabled,
+SliderSpin QSlider::add-page:horizontal:disabled {
+	background-color: var(--grey1);
+}

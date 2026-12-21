@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SceneTemplateContainer</class>
+ <widget class="QWidget" name="SceneTemplateContainer">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1145</width>
+    <height>762</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size><width>902</width><height>602</height></size>
+  </property>
+  <property name="maximumSize">
+   <size><width>1145</width><height>762</height></size>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QStackedWidget" name="stackedWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="SceneTemplateMainScene" name="mainPage"/>
+     <widget class="SceneTemplateDetailScene" name="detailPage"/>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>SceneTemplateMainScene</class>
+   <extends>QWidget</extends>
+   <header>SceneTemplateMainScene.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>SceneTemplateDetailScene</class>
+   <extends>QWidget</extends>
+   <header>SceneTemplateDetailScene.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

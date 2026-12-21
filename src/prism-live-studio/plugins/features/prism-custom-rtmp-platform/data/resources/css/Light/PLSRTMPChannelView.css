@@ -1,0 +1,203 @@
+PLSRtmpDialog {
+        background-color: var(--bg_window);
+        border: none;
+        border-image: none;
+        outline: none;
+    }
+    PLSRtmpDialog #ChannelViewContainer {
+        background-color: var(--bg_window);
+        border: none;
+    }
+    PLSRtmpChannelView #RTMPUrlEdit, PLSRtmpChannelView #StreamKeyEdit, PLSRtmpChannelView #NameEdit, PLSRtmpChannelView #UserIDEdit,
+    PLSRtmpChannelView #UserPasswordEdit {
+        font-size: 14px;
+        font-weight: normal;
+        font-style: normal;
+    }
+    PLSRtmpChannelView #MenuFrame {
+        max-height: 40px;
+        min-height: 40px;
+        margin: 0px;
+        padding: 0px;
+        border: none;
+    }
+    PLSRtmpChannelView #TitleLabel {
+        margin-left: 17px;
+        max-height: 16px;
+        font-size: 12px;
+        font-weight: normal;
+        font-style: normal;
+    }
+    PLSRtmpDialog #CategoryFrame {
+        margin: 30px 0px 20px 0px;
+        padding: 0px;
+    }
+    PLSRtmpChannelView #LeftFrame {
+        margin: 0px;
+        margin-right: 5px;
+        padding: 0px;
+        max-width: 146px;
+        min-width: 146px;
+        background-color: transparent;
+        border: none;
+    }
+    PLSRtmpChannelView #RightFrame {
+        margin: 0px;
+        padding: 0px;
+        max-width: 504px;
+        min-width: 504px;
+        background-color: transparent;
+        border: none;
+    }
+    PLSRtmpChannelView #EditAreaFrame QLabel {
+        max-width: 166px;
+        min-width: 0px;
+        margin: 0px;
+        padding: 0px;
+        border: none;
+    }
+    PLSRtmpChannelView #LeftFrame QFrame {
+        min-height: 40px;
+        max-height: 40px;
+        qproperty-minimumSize: 0px 40px;
+        qproperty-maximumSize: 146px 40px;
+        border: none;
+        background-color: transparent;
+        margin: 0px;
+        padding: 0px;
+        border: none;
+    }
+    PLSRtmpChannelView QLineEdit, #PasswordComplexEditor {
+        margin: 0px;
+        padding: 0px;
+        padding-left: 10px;
+        background-color: var(--input_bg);
+        color: var(--text);
+        border: 1px solid var(--input_bg);
+        border-radius: var(--border_radius);
+        min-height: 40px;
+        max-height: 40px;
+        max-width: 504px;
+        min-width: 504px;
+        qproperty-minimumSize: 504px 40px;
+        qproperty-maximumSize: 504px 40px;
+    }
+    PLSRtmpChannelView QLineEdit:hover {
+        background-color: var(--input_bg_hover);
+        border-color: var(--input_border_hover);
+    }
+    PLSRtmpChannelView QLineEdit:focus {
+        background-color: var(--input_bg_focus);
+        border-color: var(--input_border_focus);
+    }
+    PLSRtmpChannelView QComboBox {
+        min-height: 40px;
+        max-height: 40px;
+        min-width: 504px;
+        max-width: 504px;
+        background-color: var(--input_bg);
+        color: var(--text);
+        border: 1px solid var(--input_bg);
+        border-radius: var(--border_radius);
+        qproperty-minimumSize: 504px 40px;
+        qproperty-maximumSize: 504px 40px;
+    }
+    PLSRtmpChannelView #NameLabel, PLSRtmpChannelView #StreamKeyLabel, PLSRtmpChannelView #UserIDLabel, PLSRtmpChannelView #UserPasswordLabel, PLSRtmpChannelView #PlatformLabel, PLSRtmpChannelView #ServerLabel {
+        background-color: transparent;
+        max-width: 136px;
+        min-height: 18px;
+        font-size: 14px;
+        font-weight: bold;
+        font-style: normal;
+    }
+    PLSRtmpChannelView #PasswordComplexEditor {
+        background-color: var(--input_bg);
+        border: 0px;
+        padding: 0px;
+        margin: 0px;
+        border-radius: 3px;
+    }
+    PLSRtmpChannelView #PasswordComplexEditor[isFocus="true"] {
+        border: 1px solid var(--input_border_focus);
+    }
+    PLSRtmpChannelView #OpenLink {
+        padding: 0px;
+        margin: 0px;
+        margin-left: 3px;
+        background-color: transparent;
+        border-image: none;
+        border: none;
+        color: var(--highlight_color);
+        min-width: 28px;
+        min-height: 18px;
+        max-height: 18px;
+        max-width: 58px;
+        font-size: 14px;
+        font-weight: normal;
+        font-style: normal;
+        qproperty-minimumSize: 28px 18px;
+        qproperty-maximumSize: 56px 18px;
+    }
+    PLSRtmpChannelView #UserPasswordEdit {
+        margin: 1px;
+        padding: 0px;
+        padding-left: 10px;
+        border: none;
+        qproperty-minimumSize: 400px 36px;
+        qproperty-maximumSize: 469px 36px;
+    }
+    PLSRtmpChannelView #PasswordVisible {
+        qproperty-minimumSize: 40px 40px;
+        qproperty-maximumSize: 40px 40px;
+        padding: 9px;
+        background-color: transparent;
+        color: transparent;
+        border: none;
+        outline: none;
+        border-image: none;
+    }
+        PLSRtmpChannelView #PasswordVisible:checked {
+            image: url("prism-custom-rtmp-platform:images/Dark/channel/icon-source-view-off-normal.svg");
+        }
+            PLSRtmpChannelView #PasswordVisible:checked:hover {
+                image: url("prism-custom-rtmp-platform:images/Dark/channel/icon-source-view-off-over.svg");
+            }
+            PLSRtmpChannelView #PasswordVisible:checked:pressed {
+                image: url("prism-custom-rtmp-platform:images/Dark/channel/icon-source-view-off-click.svg");
+            }
+        PLSRtmpChannelView #PasswordVisible:!checked {
+            image: url("prism-custom-rtmp-platform:images/Dark/channel/ic-source-view-normal.svg");
+        }
+            PLSRtmpChannelView #PasswordVisible:!checked:hover {
+                image: url("prism-custom-rtmp-platform:images/Dark/channel/ic-source-view-over.svg");
+            }
+            PLSRtmpChannelView #PasswordVisible:!checked:pressed {
+                image: url("prism-custom-rtmp-platform:images/Dark/channel/ic-source-view-click.svg");
+            }
+    PLSRtmpDialog #ButtonsFrame {
+        min-height: 79px;
+        max-height: 79px;
+        height: 79px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        border-top: 1px solid var(--grey5);
+        background-color: transparent;
+    }
+    PLSRtmpDialog #SaveBtn, PLSRtmpDialog #CancelBtn {
+        min-width: 128px;
+        max-width: 128px;
+        min-height: 40px;
+        max-height: 40px;
+        height: 40px;
+        margin: 0;
+        padding: 0;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+    PLSRtmpChannelView #pasteKeyLabel {
+        margin-left: 19px;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 400;
+    }

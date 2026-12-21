@@ -1,0 +1,25 @@
+QToolButton#bkgTabLeftArrow {
+	image: url("prism-bkg-template:images/Light/virtual/arrow_Default.svg");
+}
+QToolButton#bkgTabLeftArrow:hover {
+	image: url("prism-bkg-template:images/Light/virtual/arrow_hover.svg");
+}
+QToolButton#bkgTabLeftArrow:pressed {
+	image: url("prism-bkg-template:images/Light/virtual/arrow_click.svg");
+}
+QToolButton#bkgTabLeftArrow:disabled {
+	image: url("prism-bkg-template:images/Light/virtual/arrow_disable.svg");
+}
+QToolButton#bkgTabRightArrow {
+	image: url("prism-bkg-template:images/Light/virtual/arrow_Default_right.svg");
+}
+QToolButton#bkgTabRightArrow:hover {
+	image: url("prism-bkg-template:images/Light/virtual/arrow_hover_right.svg");
+}
+QToolButton#bkgTabRightArrow:pressed {
+	image: url("prism-bkg-template:images/Light/virtual/arrow_click_right.svg");
+}
+QToolButton#bkgTabRightArrow:disabled {
+	image: url("prism-bkg-template:images/Light/virtual/arrow_disable_right.svg");
+}
+

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SceneTemplateMainSceneItem</class>
+ <widget class="QWidget" name="SceneTemplateMainSceneItem">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>280</width><height>300</height></rect>
+  </property>
+  <property name="windowTitle"><string>Form</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing"><number>0</number></property>
+   <property name="leftMargin"><number>10</number></property>
+   <property name="topMargin"><number>10</number></property>
+   <property name="rightMargin"><number>10</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+
+   <!-- top image -->
+   <item>
+    <widget class="SceneTemplateImageView" name="mainSceneTopImageView" native="true">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+       <horstretch>0</horstretch><verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize"><size><width>0</width><height>115</height></size></property>
+     <property name="maximumSize"><size><width>16777215</width><height>135</height></size></property>
+    </widget>
+   </item>
+
+   <!-- gap -->
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>0</width><height>10</height></size></property>
+    </spacer>
+   </item>
+
+   <!-- thumbnail row -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <property name="spacing"><number>0</number></property>
+     <item>
+      <widget class="SceneTemplateImageView" name="mainSceneLeftImageView" native="true">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch><verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize"><size><width>115</width><height>65</height></size></property>
+       <property name="maximumSize"><size><width>115</width><height>65</height></size></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="SceneTemplateImageView" name="mainSceneRightImageView" native="true">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch><verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize"><size><width>115</width><height>65</height></size></property>
+       <property name="maximumSize"><size><width>115</width><height>65</height></size></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <!-- expanding spacer between thumbnails and info rows -->
+   <item>
+    <spacer name="verticalSpacer_2">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeType"><enum>QSizePolicy::Expanding</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+    </spacer>
+   </item>
+
+   <!-- inlined ItemIntroView: title + metadata row -->
+   <item>
+    <widget class="QWidget" name="mainSceneIntroView" native="true">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+       <horstretch>0</horstretch><verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize"><size><width>0</width><height>64</height></size></property>
+     <property name="maximumSize"><size><width>16777215</width><height>64</height></size></property>
+     <layout class="QVBoxLayout" name="introVBoxLayout">
+      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin"><number>0</number></property>
+      <property name="topMargin"><number>10</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <item>
+       <layout class="QHBoxLayout" name="nameLabelLayout">
+        <property name="spacing"><number>0</number></property>
+        <item>
+         <spacer name="introLeadSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>2</width><height>0</height></size></property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="nameLabel">
+          <property name="text"><string/></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="nameLabelSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="introNameMetaSpacer">
+        <property name="orientation"><enum>Qt::Vertical</enum></property>
+        <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>0</width><height>4</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="metaRowLayout">
+        <property name="spacing"><number>0</number></property>
+        <item>
+         <widget class="QLabel" name="resolutionLabel">
+          <property name="text"><string/></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="resRoundSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>6</width><height>0</height></size></property>
+         </spacer>
+        </item>
+        <item alignment="Qt::AlignVCenter">
+         <widget class="QLabel" name="roundLabel">
+          <property name="minimumSize"><size><width>3</width><height>0</height></size></property>
+          <property name="text"><string/></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="roundCountSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>6</width><height>0</height></size></property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="sceneCountLabel">
+          <property name="text"><string/></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="metaTrailSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="introBottomSpacer">
+        <property name="orientation"><enum>Qt::Vertical</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- inlined InstallView: install + detail buttons -->
+   <item>
+    <widget class="QWidget" name="mainSceneInstallView" native="true">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+       <horstretch>0</horstretch><verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize"><size><width>0</width><height>64</height></size></property>
+     <property name="maximumSize"><size><width>16777215</width><height>64</height></size></property>
+     <layout class="QHBoxLayout" name="installHBoxLayout">
+      <property name="spacing"><number>0</number></property>
+      <property name="leftMargin"><number>0</number></property>
+      <property name="topMargin"><number>0</number></property>
+      <property name="rightMargin"><number>0</number></property>
+      <property name="bottomMargin"><number>0</number></property>
+      <item alignment="Qt::AlignVCenter">
+       <widget class="SceneInstallButton" name="installButton">
+        <property name="text"><string/></property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="installStretchSpacer">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+       </spacer>
+      </item>
+      <item alignment="Qt::AlignVCenter">
+       <widget class="QPushButton" name="detailButton">
+        <property name="text"><string>SceneTemplate.View.Detail.Button</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>SceneTemplateImageView</class>
+   <extends>QWidget</extends>
+   <header>SceneTemplateWidgets.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>SceneInstallButton</class>
+   <extends>QPushButton</extends>
+   <header>SceneTemplateWidgets.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

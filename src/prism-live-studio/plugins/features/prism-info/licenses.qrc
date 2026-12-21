@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/prism-info/licenses">
+        <file alias="obs-studio/COPYING">../../../../obs-studio/COPYING</file>
+        <file alias="win-spout2/LICENSE">../../sources/win-spout2/LICENSE</file>
+    </qresource>
+</RCC>

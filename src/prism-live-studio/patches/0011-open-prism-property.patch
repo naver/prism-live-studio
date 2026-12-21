@@ -1,0 +1,15 @@
+diff --git a/frontend/widgets/OBSBasic_MainControls.cpp b/frontend/widgets/OBSBasic_MainControls.cpp
+index 8bd3c94156a772bcb57f938fa4931b3c4dc45cc4..c67f32587c25e120418c370e48b2b9ae677755e5 100644
+--- a/frontend/widgets/OBSBasic_MainControls.cpp
++++ b/frontend/widgets/OBSBasic_MainControls.cpp
+@@ -96,6 +96,10 @@ void OBSBasic::CreatePropertiesWindow(obs_source_t *source)
+ 		return;
+ 	}
+ 
++	// open prism property dialog
++	if (TryOpenPrismProperties(this, source, &properties))
++		return;
++
+ 	properties = new OBSBasicProperties(this, source);
+ 	properties->Init();
+ 	properties->setAttribute(Qt::WA_DeleteOnClose, true);

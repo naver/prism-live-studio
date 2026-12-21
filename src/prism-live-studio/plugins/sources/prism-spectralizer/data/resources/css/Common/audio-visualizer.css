@@ -1,0 +1,48 @@
+
+#tmLabel {
+	font-size: 14px;
+	font-weight: bold;
+
+	height: 18px;
+	min-width: 135px;
+    background-color: transparent;
+}
+
+#subLabel {
+	font-size: 14px;
+	font-weight: normal;
+
+	min-width: 135px;
+    background-color: transparent;
+}
+
+#audioVisualizerBounceSpeedSliderSpin #sliderLabel {
+	min-width: 135px;
+}
+
+
+#horiLine {
+	border: none;
+	margin: 0;
+	padding: 0;
+	min-height: 1px;
+	max-height: 1px;
+}
+
+#audioVisualizerTabBar {
+	border: none;
+}
+
+SPTabButton {
+	color: var(--text);
+}
+SPTabButton:checked {
+	color: var(--primary_lighter);
+	border-bottom-color: var(--primary_lighter);
+}
+
+
+
+
+
+

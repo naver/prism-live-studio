@@ -1,0 +1,93 @@
+diff --git a/frontend/obs-main.cpp b/frontend/obs-main.cpp
+--- a/frontend/obs-main.cpp
++++ b/frontend/obs-main.cpp
+@@ -16,6 +16,7 @@
+ ******************************************************************************/
+ 
+ #include <OBSApp.hpp>
++#include <liblog.h>
+ 
+ #include <components/VolumeAccessibleInterface.hpp>
+ #ifdef __APPLE__
+@@ -191,17 +192,23 @@
+ 	return false;
+ }
+ 
++#ifndef _WIN32
++static void forward_default_log(int level, const char *format, ...)
++{
++	va_list args;
++	va_start(args, format);
++	def_log_handler(level, format, args, nullptr);
++	va_end(args);
++}
++#endif
++
+ static void do_log(int log_level, const char *msg, va_list args, void *param)
+ {
+ 	fstream &logFile = *static_cast<fstream *>(param);
+-	char str[8192];
+-
+-#ifndef _WIN32
+-	va_list args2;
+-	va_copy(args2, args);
+-#endif
+-
+-	vsnprintf(str, sizeof(str), msg, args);
++	char formatted[8192];
++	vsnprintf(formatted, sizeof(formatted), msg, args);
++	QByteArray redacted = pls_redact_local_log(QString::fromUtf8(formatted)).toUtf8();
++	char *str = redacted.data();
+ 
+ #ifdef _WIN32
+ 	if (IsDebuggerPresent()) {
+@@ -222,12 +229,12 @@
+ #endif
+ 
+ #if !defined(_WIN32) && defined(_DEBUG)
+-	def_log_handler(log_level, msg, args2, nullptr);
++	forward_default_log(log_level, "%s", str);
+ #endif
+ 
+ 	if (log_level <= LOG_INFO || log_verbose) {
+ #if !defined(_WIN32) && !defined(_DEBUG)
+-		def_log_handler(log_level, msg, args2, nullptr);
++		forward_default_log(log_level, "%s", str);
+ #endif
+ 		if (!too_many_repeated_entries(logFile, msg, str)) {
+ 			LogStringChunk(logFile, str, log_level);
+@@ -238,10 +245,6 @@
+ 	if (log_level <= LOG_ERROR && IsDebuggerPresent()) {
+ 		__debugbreak();
+ 	}
+-#endif
+-
+-#ifndef _WIN32
+-	va_end(args2);
+ #endif
+ }
+ 
+diff --git a/plugins/obs-ffmpeg/obs-ffmpeg-srt.h b/plugins/obs-ffmpeg/obs-ffmpeg-srt.h
+--- a/plugins/obs-ffmpeg/obs-ffmpeg-srt.h
++++ b/plugins/obs-ffmpeg/obs-ffmpeg-srt.h
+@@ -242,9 +242,6 @@
+ {
+ 	int ret;
+ 	int reuse = 1;
+-	/* Max streamid length plus an extra space for the terminating null character */
+-	char streamid[513];
+-	int streamid_len = sizeof(streamid);
+ 
+ 	blog(LOG_INFO, "[obs-ffmpeg mpegts muxer / libsrt]: listening for a connection...");
+ 
+@@ -268,9 +265,7 @@
+ 	if (libsrt_socket_nonblock(ret, 1) < 0)
+ 		blog(LOG_DEBUG, "[obs-ffmpeg mpegts muxer / libsrt]: libsrt_socket_nonblock failed");
+ 
+-	if (!libsrt_getsockopt(h, ret, SRTO_STREAMID, "SRTO_STREAMID", streamid, &streamid_len))
+-		blog(LOG_INFO, "[obs-ffmpeg mpegts muxer / libsrt]: Accept streamid [%s], length %d", streamid,
+-		     streamid_len);
++	blog(LOG_INFO, "[obs-ffmpeg mpegts muxer / libsrt]: Accepted SRT connection");
+ 
+ 	return ret;
+ }

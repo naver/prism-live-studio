@@ -1,0 +1,256 @@
+diff --git a/frontend/widgets/OBSBasic_MainControls.cpp b/frontend/widgets/OBSBasic_MainControls.cpp
+index 272f009dd..416860308 100644
+--- a/frontend/widgets/OBSBasic_MainControls.cpp
++++ b/frontend/widgets/OBSBasic_MainControls.cpp
+@@ -69,6 +69,9 @@ using LogUploadType = OBS::LogFileType;
+ 
+ void OBSBasic::CreateInteractionWindow(obs_source_t *source)
+ {
++	if (TryControlPrismInteraction(source, true))
++		return;
++
+ 	bool closed = true;
+ 	if (interaction) {
+ 		closed = interaction->close();
+diff --git a/frontend/widgets/OBSBasic_Scenes.cpp b/frontend/widgets/OBSBasic_Scenes.cpp
+index fdc1c3440..7f60f5c50 100644
+--- a/frontend/widgets/OBSBasic_Scenes.cpp
++++ b/frontend/widgets/OBSBasic_Scenes.cpp
+@@ -130,6 +130,7 @@ void OBSBasic::AddScene(OBSSource source)
+ 	container.ref = scene;
+ 	container.handlers.assign({
+ 		std::make_shared<OBSSignal>(handler, "item_add", OBSBasic::SceneItemAdded, this),
++		std::make_shared<OBSSignal>(handler, "item_remove", OnPrismSceneItemRemoved, this),
+ 		std::make_shared<OBSSignal>(handler, "reorder", OBSBasic::SceneReordered, this),
+ 		std::make_shared<OBSSignal>(handler, "refresh", OBSBasic::SceneRefreshed, this),
+ 	});
+diff --git a/plugins/obs-browser/browser-client.cpp b/plugins/obs-browser/browser-client.cpp
+index de4587e..9bb1e16 100644
+--- a/plugins/obs-browser/browser-client.cpp
++++ b/plugins/obs-browser/browser-client.cpp
+@@ -328,6 +328,40 @@ bool BrowserClient::OnShowPermissionPrompt(CefRefPtr<CefBrowser>, uint64_t, cons
+ }
+ #endif
+ 
++bool BrowserClient::OnCursorChange(CefRefPtr<CefBrowser> browser, CefCursorHandle cursor, cef_cursor_type_t type,
++				   const CefCursorInfo &customCursorInfo)
++{
++	DCHECK(CefCurrentlyOn(TID_UI));
++#ifdef _WIN32
++	auto interaction = interaction_weak.lock();
++	return interaction && interaction->OnCursorChange(browser, cursor, type, customCursorInfo);
++#elif defined(__APPLE__)
++	return InteractionDelegate::OnCursorChange(browser, cursor, type, customCursorInfo);
++#else
++	return false;
++#endif
++}
++
++#ifdef _WIN32
++bool BrowserClient::GetScreenPoint(CefRefPtr<CefBrowser> browser, int viewX, int viewY, int &screenX, int &screenY)
++{
++	auto interaction = interaction_weak.lock();
++	return interaction && interaction->GetScreenPoint(browser, viewX, viewY, screenX, screenY);
++}
++
++void BrowserClient::OnImeCompositionRangeChanged(CefRefPtr<CefBrowser> browser, const CefRange &selectedRange,
++					  const RectList &characterBounds)
++{
++	DCHECK(CefCurrentlyOn(TID_UI));
++	auto interaction = interaction_weak.lock();
++	if (interaction) {
++		interaction->OnImeCompositionRangeChanged(browser, selectedRange,
++								  characterBounds);
++	}
++}
++#endif
++
++
+ void BrowserClient::OnPaint(CefRefPtr<CefBrowser>, PaintElementType type, const RectList &, const void *buffer,
+ 			    int width, int height)
+ {
+diff --git a/plugins/obs-browser/browser-client.hpp b/plugins/obs-browser/browser-client.hpp
+index 5046b82..c3103af 100644
+--- a/plugins/obs-browser/browser-client.hpp
++++ b/plugins/obs-browser/browser-client.hpp
+@@ -23,6 +23,8 @@
+ #include "cef-headers.hpp"
+ #include "obs-browser-source.hpp"
+ 
++#include "interaction_main.h"
++
+ struct BrowserSource;
+ 
+ class BrowserClient : public CefClient,
+@@ -55,13 +57,15 @@ public:
+ 	int channels;
+ 	ChannelLayout channel_layout;
+ 	int frames_per_buffer;
++	INTERACTION_WEAK_PTR interaction_weak;
+ 
+ 	inline BrowserClient(BrowserSource *bs_, bool sharing_avail, bool reroute_audio_,
+-			     ControlLevel webpage_control_level_)
++			     ControlLevel webpage_control_level_, INTERACTION_WEAK_PTR interactionWeak)
+ 		: sharing_available(sharing_avail),
+ 		  reroute_audio(reroute_audio_),
+ 		  webpage_control_level(webpage_control_level_),
+-		  bs(bs_)
++		  bs(bs_),
++		  interaction_weak(std::move(interactionWeak))
+ 	{
+ 	}
+ 
+@@ -85,6 +89,15 @@ public:
+ 	virtual bool OnConsoleMessage(CefRefPtr<CefBrowser> browser, cef_log_severity_t level, const CefString &message,
+ 				      const CefString &source, int line) override;
+ 	virtual bool OnTooltip(CefRefPtr<CefBrowser> browser, CefString &text) override;
++	virtual bool OnCursorChange(CefRefPtr<CefBrowser> browser, CefCursorHandle cursor, cef_cursor_type_t type,
++				    const CefCursorInfo &custom_cursor_info) override;
++#ifdef _WIN32
++	virtual bool GetScreenPoint(CefRefPtr<CefBrowser> browser, int viewX, int viewY, int &screenX,
++				    int &screenY) override;
++	virtual void OnImeCompositionRangeChanged(CefRefPtr<CefBrowser> browser, const CefRange &selected_range,
++					  const RectList &character_bounds) override;
++#endif
++
+ 
+ 	/* CefPermissionHandler */
+ #if CHROME_VERSION_BUILD >= 6533
+diff --git a/plugins/obs-browser/obs-browser-plugin.cpp b/plugins/obs-browser/obs-browser-plugin.cpp
+index 1bd6b34..e41d54d 100644
+--- a/plugins/obs-browser/obs-browser-plugin.cpp
++++ b/plugins/obs-browser/obs-browser-plugin.cpp
+@@ -892,6 +892,8 @@ bool obs_module_load(void)
+ 	blog(LOG_INFO, "[obs-browser]: CEF Version %i.%i.%i.%i (runtime), %s (compiled)", cef_version_info(4),
+ 	     cef_version_info(5), cef_version_info(6), cef_version_info(7), CEF_VERSION);
+ 
++	InteractionDelegate::OnModuleLoad();
++
+ 	RegisterBrowserSource();
+ 	obs_frontend_add_event_callback(handle_obs_frontend_event, nullptr);
+ 
+@@ -945,5 +947,7 @@ void obs_module_unload(void)
+ 	}
+ #endif
+ 
++	InteractionDelegate::OnModuleUnload();
++
+ 	os_event_destroy(cef_started_event);
+ }
+diff --git a/plugins/obs-browser/obs-browser-source.cpp b/plugins/obs-browser/obs-browser-source.cpp
+index bb43839..be3a442 100644
+--- a/plugins/obs-browser/obs-browser-source.cpp
++++ b/plugins/obs-browser/obs-browser-source.cpp
+@@ -17,6 +17,7 @@
+  ******************************************************************************/
+ 
+ #include "obs-browser-source.hpp"
++#include "interaction_manager.h"
+ #include "browser-client.hpp"
+ #include "browser-scheme.hpp"
+ #include "wide-string.hpp"
+@@ -101,6 +102,12 @@ BrowserSource::BrowserSource(obs_data_t *, obs_source_t *source_) : source(sourc
+ 	proc_handler_add(ph, "void javascript_event(string eventName, string jsonString)", jsEventFunction,
+ 			 (void *)this);
+ 
++	if (!obs_obj_is_private(source)) {
++		interaction_delegate = std::make_shared<InteractionDelegate>(this);
++		InteractionManager::Instance()->OnSourceCreated(interaction_delegate);
++		proc_handler_add(ph, "void open_prism_interaction(bool open, string title, ptr parent_window)", InteractionDelegate::OpenPrismInteractionProc, this);
++	}
++
+ 	/* defer update */
+ 	obs_source_update(source, nullptr);
+ 
+@@ -139,6 +146,9 @@ BrowserSource::~BrowserSource()
+ 
+ void BrowserSource::Destroy()
+ {
++	if (interaction_delegate)
++		interaction_delegate->DestroyInteraction();
++
+ 	destroying = true;
+ 	DestroyTextures();
+ 
+@@ -203,8 +213,14 @@ bool BrowserSource::CreateBrowser()
+ 		bool hwaccel = false;
+ #endif
+ 
++		if (interaction_delegate) {
++			interaction_delegate->CreateInteractionUI();
++			interaction_delegate->PostInteractionTitle();
++		}
++
+ 		CefRefPtr<BrowserClient> browserClient =
+-			new BrowserClient(this, hwaccel && tex_sharing_avail, reroute_audio, webpage_control_level);
++			new BrowserClient(this, hwaccel && tex_sharing_avail, reroute_audio, webpage_control_level,
++					  interaction_delegate ? INTERACTION_WEAK_PTR(interaction_delegate->interaction_ui) : INTERACTION_WEAK_PTR());
+ 
+ 		CefWindowInfo windowInfo;
+ 		windowInfo.bounds.width = width;
+@@ -242,6 +258,8 @@ bool BrowserSource::CreateBrowser()
+ 								 CefRefPtr<CefDictionaryValue>(), nullptr);
+ 
+ 		SetBrowser(browser);
++		if (interaction_delegate)
++			interaction_delegate->SetInteractionInfo(width, height, browser);
+ 
+ 		if (reroute_audio)
+ 			cefBrowser->GetHost()->SetAudioMuted(true);
+@@ -254,6 +272,11 @@ bool BrowserSource::CreateBrowser()
+ 
+ void BrowserSource::DestroyBrowser()
+ {
++	if (interaction_delegate) {
++		interaction_delegate->ExecuteOnInteraction(
++			[](INTERACTION_PTR interaction) { interaction->SetInteractionInfo(0, 0, nullptr); }, true);
++	}
++
+ 	ExecuteOnBrowser(ActuallyCloseBrowser, true);
+ 	SetBrowser(nullptr);
+ }
+@@ -536,6 +559,14 @@ void BrowserSource::Update(obs_data_t *settings)
+ 					cefBrowser->GetHost()->Invalidate(PET_VIEW);
+ 				},
+ 				true);
++			if (interaction_delegate) {
++				const CefRefPtr<CefBrowser> browser = GetBrowser();
++				interaction_delegate->ExecuteOnInteraction(
++					[width = width, height = height, browser](INTERACTION_PTR interaction) {
++						interaction->SetInteractionInfo(width, height, browser);
++					},
++					true);
++			}
+ 			return;
+ 		}
+ 
+@@ -591,6 +622,8 @@ void BrowserSource::Tick()
+ 	}
+ #endif
+ #endif
++	if (interaction_delegate)
++		interaction_delegate->CheckInteractionShowing();
+ }
+ 
+ extern void ProcessCef();
+diff --git a/plugins/obs-browser/obs-browser-source.hpp b/plugins/obs-browser/obs-browser-source.hpp
+index 5bf26b5..2fb84c3 100644
+--- a/plugins/obs-browser/obs-browser-source.hpp
++++ b/plugins/obs-browser/obs-browser-source.hpp
+@@ -27,6 +27,8 @@
+ #include <string>
+ #include <mutex>
+ 
++#include "interaction_delegate.h"
++
+ enum class ControlLevel : int {
+ 	None,
+ 	ReadObs,
+@@ -82,6 +84,7 @@ struct BrowserSource {
+ 	bool reset_frame = false;
+ #endif
+ 	bool is_showing = false;
++	std::shared_ptr<InteractionDelegate> interaction_delegate;
+ 
+ 	inline void DestroyTextures()
+ 	{

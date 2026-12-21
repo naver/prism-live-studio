@@ -1,0 +1,47 @@
+PLSAlertView #message {
+    font-size: 14px;
+    min-width: 360px;
+    max-width: 360px;
+    font-weight: normal;
+}
+PLSAlertView QPushButton {
+	border-radius:3px;
+	min-height:38px;
+	max-height:38px;
+	height: 38px;
+	font-size:14px;
+	font-weight: normal;
+    padding:0;
+}
+PLSAlertView QPushButton:focus {
+	outline: none;
+    border: 1px solid var(--grey1);
+}
+QPushButton[useFor="Ok"],
+QPushButton[useFor="Save"],
+QPushButton[useFor="SaveAll"],
+QPushButton[useFor="Open"],
+QPushButton[useFor="Yes"],
+QPushButton[useFor="YesToAll"],
+QPushButton[useFor="No"],
+QPushButton[useFor="NoToAll"],
+QPushButton[useFor="Abort"],
+QPushButton[useFor="Retry"],
+QPushButton[useFor="Ignore"],
+QPushButton[useFor="Close"],
+QPushButton[useFor="Cancel"],
+QPushButton[useFor="Discard"],
+QPushButton[useFor="Help"],
+QPushButton[useFor="Apply"],
+QPushButton[useFor="Reset"],
+QPushButton[useFor="RestoreDefaults"],
+QPushButton[useFor="Rehearsal"] {
+	min-width:128px;
+	max-width:128px;
+	min-height:38px;
+	max-height:38px;
+}
+PLSAlertView[buttonCount="3"] QPushButton {
+	min-width:117px;
+	max-width:117px;
+}

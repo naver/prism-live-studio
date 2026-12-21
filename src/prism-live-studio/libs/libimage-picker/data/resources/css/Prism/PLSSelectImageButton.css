@@ -1,0 +1,105 @@
+PLSSelectImageButton {    background-color: transparent;
+	border-radius: 3px;
+}
+PLSSelectImageButton #imageLabel {
+	border-radius: 3px;
+
+    background-color: var(--button_bg);
+}
+
+PLSSelectImageButton #imageLabel #icon {    background-color: transparent;
+	min-width: 54px;
+	max-width: 54px;
+	min-height: 52px;
+	max-height: 52px;
+}
+
+PLSSelectImageButton #imageLabel #icon[enabled="true"] {
+	image: url("libimage-picker:images/select-image/icon-cover-camera.svg");
+}
+
+PLSSelectImageButton #imageLabel #icon[enabled="false"] {
+	image: url("libimage-picker:images/select-image/icon-cover-camera-disable.svg");
+}
+
+PLSSelectImageButton #takeButton {
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+PLSSelectImageButton #selectButton[isBottom="true"] {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	border-bottom-left-radius: 3px;
+	border-bottom-right-radius: 3px;
+}
+PLSSelectImageButton #selectButton[isBottom="false"] {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	border-bottom-left-radius: 0px;
+	border-bottom-right-radius: 0px;
+}
+
+PLSSelectImageButton #deleteButton {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+	border-bottom-left-radius: 3px;
+	border-bottom-right-radius: 3px;
+}
+
+PLSSelectImageButton #maskBgWidget > QPushButton {
+	min-width:  0;
+	max-width:  99999px;
+	min-height:  0;
+	max-height:  99999px;
+	margin: 0px;
+	padding: 0px;
+	border: none;
+    background-color: var(--button_bg);
+}
+PLSSelectImageButton #maskBgWidget > QPushButton:hover {
+    background-color: var(--button_bg_hover);
+}
+PLSSelectImageButton #maskBgWidget > QPushButton > #icon {
+	min-width:  23px;
+	max-width:  23px;
+	min-height:  23px;
+	max-height:  23px;
+    background-color: transparent;
+}
+PLSSelectImageButton #maskBgWidget > #deleteButton > #icon {
+	min-width:  19px;
+	max-width:  19px;
+	min-height:  23px;
+	max-height:  23px;
+    background-color: transparent;
+	padding-left: 3px;
+}
+PLSSelectImageButton #takeButton > #icon {
+	image: url("libimage-picker:images/select-image/icon-cover-camera-small.svg");
+}
+PLSSelectImageButton #selectButton > #icon {
+	image: url("libimage-picker:images/select-image/icon-cover-add.svg");
+}
+PLSSelectImageButton #deleteButton > #icon {
+	image: url("libimage-picker:images/select-image/take_photo_delete.svg");
+    background-color: transparent;
+}
+PLSSelectImageButton #maskBgWidget > QPushButton > #text{
+	background-color: transparent;
+	font-size: 14px;
+	font-weight: bold;
+}
+
+PLSSelectImageButton  #maskBgWidget {    
+	background-color: transparent;
+	border-radius: 3px;
+}
+
+PLSSelectImageButton  #tipLabel {    
+	background-color: transparent;
+	color: var(--text_disabled);
+	font-size: 11px;
+}

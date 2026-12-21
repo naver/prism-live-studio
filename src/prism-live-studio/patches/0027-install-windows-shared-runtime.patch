@@ -1,0 +1,12 @@
+diff --git a/cmake/windows/helpers.cmake b/cmake/windows/helpers.cmake
+--- a/cmake/windows/helpers.cmake
++++ b/cmake/windows/helpers.cmake
+@@ -244,7 +244,7 @@
+       endif()
+       install(
+         TARGETS ${target}
+-        RUNTIME DESTINATION "${_TIO_DESTINATION}"
++        RUNTIME DESTINATION "${_TIO_DESTINATION}" COMPONENT Runtime
+         LIBRARY DESTINATION "${_TIO_LIBRARY_DESTINATION}" COMPONENT Runtime EXCLUDE_FROM_ALL
+         PUBLIC_HEADER DESTINATION "${_TIO_HEADER_DESTINATION}" COMPONENT Development EXCLUDE_FROM_ALL
+       )

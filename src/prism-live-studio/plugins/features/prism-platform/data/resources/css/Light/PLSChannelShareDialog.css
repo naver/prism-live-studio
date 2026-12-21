@@ -1,0 +1,79 @@
+PLSChannelShareDialog {
+    background-color: var(--bg_window);
+    border: 1px solid var(--border_color);
+}
+    PLSChannelShareDialog #ContentFrame {
+        background-color: transparent;
+        border: none;
+    }
+    PLSChannelShareDialog #TitleLabel {
+        min-height: 64px;
+        max-height: 64px;
+        background-color: transparent;
+        border: none;
+        color: var(--primary_lighter);
+        font-size: 20px;
+        font-weight: bold;
+    }
+    PLSChannelShareDialog #UrlButton {
+        padding: 0;
+        margin: 0;
+        background-color: var(--input_bg);
+        border: 1px solid var(--input_bg);
+        border-radius: var(--border_radius);
+    }
+        PLSChannelShareDialog #UrlButton:hover {
+            background-color: var(--input_bg_hover);
+            border-color: var(--input_border_hover);
+        }
+        PLSChannelShareDialog #UrlButton:pressed {
+            background-color: var(--input_bg_focus);
+            border-color: var(--input_border_focus);
+        }
+    PLSChannelShareDialog #UrlTextLabel {
+        background-color: transparent;
+        border: none;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: normal;
+    }
+    PLSChannelShareDialog #CopyLabel {
+        min-width: 46px;
+        background-color: transparent;
+        border: none;
+        color: var(--primary_lighter);
+        font-size: 14px;
+        font-weight: bold;
+    }
+    PLSChannelShareDialog #FacebookButton,
+    PLSChannelShareDialog #XButton {
+        padding: 0;
+        margin: 0;
+        background-color: transparent;
+        border: none;
+        border-radius: 3px;
+    }
+    PLSChannelShareDialog #FacebookButton {
+        image: url("prism-platform:images/Light/channel-share/share-facebook-light.svg");
+    }
+    PLSChannelShareDialog #XButton {
+        image: url("prism-platform:images/Light/channel-share/share-twitter-light.svg");
+    }
+    PLSChannelShareDialog #FacebookButton:hover {
+        image: url("prism-platform:images/Light/channel-share/share-facebook-hover.svg");
+    }
+    PLSChannelShareDialog #XButton:hover {
+        image: url("prism-platform:images/Light/channel-share/share-twitter-hover.svg");
+    }
+    PLSChannelShareDialog #FacebookButton:pressed {
+        image: url("prism-platform:images/Light/channel-share/share-facebook-pressed.svg");
+    }
+    PLSChannelShareDialog #XButton:pressed {
+        image: url("prism-platform:images/Light/channel-share/share-twitter-pressed.svg");
+    }
+    PLSChannelShareDialog #FacebookButton:disabled {
+        image: url("prism-platform:images/Light/channel-share/share-facebook-disabled.svg");
+    }
+    PLSChannelShareDialog #XButton:disabled {
+        image: url("prism-platform:images/Light/channel-share/share-twitter-disabled.svg");
+    }

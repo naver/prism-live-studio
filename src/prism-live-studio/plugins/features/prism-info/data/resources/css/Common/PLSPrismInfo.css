@@ -1,0 +1,108 @@
+QMenu#helpMenu {
+    background-color: var(--bg_window);
+    color: var(--text);
+    border: 1px solid var(--border_color);
+    border-radius: var(--border_radius);
+    padding: var(--spacing_base) 0px;
+    icon-size: 18px 18px;
+}
+
+QMenu#helpMenu::item {
+    min-height: 28px;
+    max-height: 28px;
+    min-width: 228px;
+    padding: 0px 20px;
+    color: var(--text);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--border_radius);
+}
+
+QMenu#helpMenu > QWidget#helpMenuTitleLabel {
+    min-height: 28px;
+    max-height: 28px;
+    min-width: 228px;
+    max-width: 228px;
+    padding: 0px 12px 0px 12px;
+    color: var(--text);
+    font-family: 'Open Sans';
+    font-size: var(--font_base);
+    font-style: normal;
+    font-weight: 700;
+    background-color: transparent;
+    opacity: 1;
+}
+
+QMenu#helpMenu::separator {
+    height: 1px;
+    margin: 4px 6px;
+    background-color: var(--border_color);
+}
+
+QMenu#helpMenu::item:hover {
+    background-color: var(--grey4);
+    border-color: var(--grey3);
+}
+
+QMenu#helpMenu::item:selected {
+    background-color: var(--primary);
+    border-color: var(--primary_light);
+}
+
+QMenu#helpMenu::item:selected:hover {
+    background-color: var(--primary_light);
+    border-color: var(--primary_lighter);
+    color: var(--text);
+}
+
+QMenu#helpMenu::item:focus {
+    border-color: var(--white3);
+}
+
+QMenu#helpMenu::item:disabled {
+    background-color: transparent;
+    color: var(--text_disabled);
+}
+
+QMenu#helpMenu::icon {
+    left: 12px;
+}
+
+QMenu#helpMenu QLabel#programInfoTitleLabel,
+QMenu#helpMenu QLabel#noticeUpdateTitleLabel {
+    color: var(--text);
+    background-color: transparent;
+}
+
+QMenu#helpMenu > QWidget#programInfoActionWidget,
+QMenu#helpMenu > QWidget#noticeUpdateActionWidget {
+    height: 28px;
+    padding: 0px;
+    margin: 0px;
+    min-height: 28px;
+    max-height: 28px;
+    min-width: 228px;
+    color: var(--text);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--border_radius);
+}
+
+QMenu#helpMenu QWidget#programInfoActionWidget[interactionState="hover"],
+QMenu#helpMenu QWidget#noticeUpdateActionWidget[interactionState="hover"] {
+    background-color: var(--primary);
+    border-color: var(--primary_light);
+}
+
+QMenu#helpMenu QWidget#programInfoActionWidget[interactionState="pressed"],
+QMenu#helpMenu QWidget#noticeUpdateActionWidget[interactionState="pressed"] {
+    background-color: var(--primary_light);
+    border-color: var(--primary_lighter);
+}
+
+QMenu#helpMenu QWidget#programInfoActionWidget[interactionState="hover"] QLabel#programInfoTitleLabel,
+QMenu#helpMenu QWidget#programInfoActionWidget[interactionState="pressed"] QLabel#programInfoTitleLabel,
+QMenu#helpMenu QWidget#noticeUpdateActionWidget[interactionState="hover"] QLabel#noticeUpdateTitleLabel,
+QMenu#helpMenu QWidget#noticeUpdateActionWidget[interactionState="pressed"] QLabel#noticeUpdateTitleLabel {
+    color: var(--text);
+}

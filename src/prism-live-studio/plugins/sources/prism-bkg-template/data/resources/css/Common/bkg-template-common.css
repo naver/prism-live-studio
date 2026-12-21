@@ -1,0 +1,124 @@
+BackgroundTemplatePicker {
+	font-size: 14px;
+	font-weight: normal;
+    background: transparent;
+}
+
+QScrollArea#bkgTabScrollArea {
+    background: transparent;
+	border: none;
+}
+QScrollArea#bkgTabScrollArea QWidget#bkgTabScrollContent {
+    background: transparent;
+}
+
+QToolButton#bkgTabLeftArrow,
+QToolButton#bkgTabRightArrow {
+	min-width: 32px;
+	max-width: 32px;
+	min-height: 37px;
+	max-height: 37px;
+	margin-top: 4px;
+	padding: 0;
+	border: none;
+    background: transparent;
+}
+
+QScrollArea#bkgTabPage {
+    background: transparent;
+	border: none;
+}
+QScrollArea#bkgTabPage QWidget {
+    background: transparent;
+}
+
+#bkgTemplateCell #spLoadingOverlay {
+    background-color: rgba(30, 30, 31, 0.8);
+}
+
+QPushButton[bkgTabPill="true"] {
+	background: transparent;
+	border: none;
+	min-height: 37px;
+	max-height: 37px;
+	padding: 0;
+}
+
+QScrollArea#bkgTabPage QToolButton#bkgAddCellButton {
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background-color: var(--button_bg);
+}
+QScrollArea#bkgTabPage QToolButton#bkgAddCellButton:hover {
+	background-color: var(--button_bg_hover);
+}
+QScrollArea#bkgTabPage QToolButton#bkgAddCellButton:pressed {
+	background-color: var(--button_bg_down);
+}
+
+QPushButton#bkgAddButton {
+	border: none;
+    background: transparent;
+	padding: 0;
+	min-width: 58px;
+	max-width: 58px;
+	min-height: 58px;
+	max-height: 58px;
+}
+
+QPushButton#bkgTemplateCellDelete {
+	border: none;
+    background: transparent;
+	padding: 0;
+	min-width: 16px;
+	max-width: 16px;
+	min-height: 16px;
+	max-height: 16px;
+}
+
+QPushButton#bkgDeleteAll {
+	border: none;
+    background: transparent;
+	color: var(--text_muted);
+	font-size: 12px;
+	padding: 0;
+	text-align: left;
+}
+QPushButton#bkgDeleteAll:hover {
+	color: var(--text);
+}
+QPushButton#bkgDeleteAll:pressed {
+	color: var(--bg_base);
+}
+
+
+QLabel#bkgEmptyTip {
+	color: var(--text_muted);
+	font-size: 14px;
+	font-weight: normal;
+    background: transparent;
+}
+
+QPushButton#bkgRetryButton {
+	min-width: 96px;
+	min-height: 30px;
+	padding: 0 16px;
+    border: 1px solid var(--grey1);
+	border-radius: 3px;
+    background: transparent;
+	color: var(--text_muted);
+	font-size: 14px;
+}
+QPushButton#bkgRetryButton:hover {
+	background-color: var(--button_bg);
+	color: var(--text);
+}
+QPushButton#bkgRetryButton:pressed {
+	background-color: var(--button_bg_down);
+	color: var(--bg_base);
+}
+
+
+

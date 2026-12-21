@@ -1,1 +1,0 @@
-python .pls-clangformat.py

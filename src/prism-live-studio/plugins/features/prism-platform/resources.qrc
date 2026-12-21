@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/prism-platform">
+        <file alias="badge-live.svg">data/resources/images/channels/badge-live.svg</file>
+        <file alias="badge-ended.svg">data/resources/images/channels/badge-ended.svg</file>
+    </qresource>
+</RCC>

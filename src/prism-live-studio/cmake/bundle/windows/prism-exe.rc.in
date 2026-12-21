@@ -1,4 +1,4 @@
-IDI_ICON1 ICON DISCARDABLE "$ENV{PRISM_SRC_DIR}/cmake/bundle/windows/PRISMLiveStudio.ico"
+IDI_ICON1 ICON DISCARDABLE "${PRISM_SRC_DIR}/cmake/bundle/PRISMLiveStudio.ico"
 
 1 VERSIONINFO
 FILEVERSION ${PRISM_VERSION_MAJOR},${PRISM_VERSION_MINOR},${PRISM_VERSION_PATCH},${PRISM_VERSION_TWEAK}
@@ -11,8 +11,8 @@ BEGIN
       VALUE "FileDescription", "${MODULE_DESCRIPTION}"
       VALUE "FileVersion", "${PRISM_VERSION}"
       VALUE "ProductName", "PRISMLiveStudio"
-      VALUE "ProductVersion", "${PRISM_VERSION}"
-      VALUE "Comments", "${PRISM_COMMENTS}"
+      VALUE "ProductVersion", "${PRISM_VERSION_MAJOR}.${PRISM_VERSION_MINOR}.${PRISM_VERSION_PATCH}"
+      VALUE "Comments", "${${PROJECT_NAME}-Comments}"
       VALUE "LegalCopyright", "(C) Naver"
       VALUE "InternalName", "${PROJECT_NAME}"
       VALUE "OriginalFilename", "${PROJECT_NAME}"

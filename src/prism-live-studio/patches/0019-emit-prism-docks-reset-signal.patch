@@ -1,0 +1,12 @@
+diff --git a/frontend/widgets/OBSBasic_Docks.cpp b/frontend/widgets/OBSBasic_Docks.cpp
+index db487ffbc..e3d4d074e 100644
+--- a/frontend/widgets/OBSBasic_Docks.cpp
++++ b/frontend/widgets/OBSBasic_Docks.cpp
+@@ -99,6 +99,7 @@ void OBSBasic::on_resetDocks_triggered(bool force)
+ 	resizeDocks({ui->scenesDock, ui->sourcesDock}, {sideDockWidth, sideDockWidth}, Qt::Horizontal);
+ 
+ 	activateWindow();
++	signal_handler_signal(obs_get_signal_handler(), "prism_docks_reset", nullptr);
+ }
+ 
+ void OBSBasic::on_lockDocks_toggled(bool lock)

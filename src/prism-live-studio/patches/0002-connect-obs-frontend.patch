@@ -1,0 +1,23 @@
+diff --git a/frontend/widgets/OBSBasic.cpp b/frontend/widgets/OBSBasic.cpp
+--- a/frontend/widgets/OBSBasic.cpp
++++ b/frontend/widgets/OBSBasic.cpp
+@@ -933,6 +933,8 @@ void OBSBasic::OBSInit()
+ 	cef_js_avail = cef && obs_browser_qcef_version() >= 3;
+ #endif
+ 
++	pls_check_core_modules<OAuthStreamKey, OBSBasicControls>(this);
++
+ 	vcamEnabled = (obs_get_output_flags(VIRTUAL_CAM_ID) & OBS_OUTPUT_VIDEO) != 0;
+ 	if (vcamEnabled) {
+ 		emit VirtualCamEnabled();
+diff --git a/frontend/widgets/OBSBasic.hpp b/frontend/widgets/OBSBasic.hpp
+--- a/frontend/widgets/OBSBasic.hpp
++++ b/frontend/widgets/OBSBasic.hpp
+@@ -217,6 +217,7 @@ class OBSBasic : public OBSMainWindow {
+ 	friend class OBSYoutubeActions;
+ 	friend struct BasicOutputHandler;
+ 	friend struct OBSStudioAPI;
++	template<typename TOAuth, typename TOBSBasicControls, typename TOBSBasic> friend class OBSBasicPtr;
+ 
+ 	enum class MoveDir { Up, Down, Left, Right };
+ 

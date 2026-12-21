@@ -1,0 +1,132 @@
+[
+  {
+    "id": "YouTube",
+    "channel_name": "YouTube",
+    "data_type": "1",
+    "PreferResolution": "1920x1080 • 30fps",
+    "AllResolutionDecription": {
+      "KO": "추가 요구 사항 없음",
+      "EN": "No additional requirements",
+      "ID": "Tidak ada persyaratan tambahan",
+      "PT": "Sem requisitos adicionais",
+      "JA": "追加要件なし",
+      "ES": "No hay requisitos adicionales",
+      "VI": "Không có yêu cầu bổ sung"
+    },
+    "BitrateGuide": ""
+  },
+  {
+    "id": "Facebook",
+    "channel_name": "Facebook",
+    "data_type": "1",
+    "PreferResolution": "1920x1080 • 30fps",
+    "AllResolutionDecription": {
+      "KO": "추가 요구 사항 없음",
+      "EN": "No additional requirements",
+      "ID": "Tidak ada persyaratan tambahan",
+      "PT": "Sem requisitos adicionais",
+      "JA": "追加要件なし",
+      "ES": "No hay requisitos adicionales",
+      "VI": "Không có yêu cầu bổ sung"
+    },
+    "BitrateGuide": ""
+  },
+  {
+    "id": "Twitch",
+    "channel_name": "Twitch",
+    "data_type": "1",
+    "PreferResolution": "1920x1080 • 30fps",
+    "AllResolutionDecription": {
+      "KO": "추가 요구 사항 없음",
+      "EN": "No additional requirements",
+      "ID": "Tidak ada persyaratan tambahan",
+      "PT": "Sem requisitos adicionais",
+      "JA": "追加要件なし",
+      "ES": "No hay requisitos adicionales",
+      "VI": "Không có yêu cầu bổ sung"
+    },
+    "BitrateGuide": ""
+  },
+  {
+    "id": "Chzzk",
+    "channel_name": "CHZZK",
+    "data_type": "1",
+    "PreferResolution": "1920x1080 • 60fps",
+    "AllResolutionDecription": {
+      "KO": "출력 가능 해상도: 치지직에서 최대 1080p까지 지원합니다. ",
+      "EN": "Supported resolutions: CHZZK supports up to 1080p.",
+      "ID": "Resolusi yang didukung: CHZZK mendukung hingga 1080p.",
+      "PT": "Resoluções com suporte: CHZZK suporta até 1080p.",
+      "JA": "出力可能解像度：CHZZK は最大 1080p をサポートします。",
+      "ES": "Resoluciones admitidas: CHZZK admite hasta 1080p.",
+      "VI": "Độ phân giải đầu ra có sẵn: CHZZK hỗ trợ lên tới 1080p."
+    }
+  },
+  {
+    "id": "Kick",
+    "channel_name": "KICK",
+    "data_type": "1",
+    "PreferResolution": "1920x1080 • 30fps",
+    "BitrateGuide": ""
+  },
+  {
+    "id": "Band",
+    "channel_name": "BAND",
+    "data_type": "1",
+    "PreferResolution": "1280x720 • 30fps",
+    "AllResolutionDecription": {
+      "KO": "출력 가능 해상도: 1280x720, 854x480, 640x360, 426x240 \n출력 가능 FPS: 10, 20, 24, 24 NTSC, 25, 25 PAL, 29.97, 30 \n다른 플랫폼과의 다중 송출은 지원하지만 BAND 채널 간에는 동시에 1개의 채널만 송출 가능합니다. ",
+      "EN": "Supported resolutions: 1280x720, 854x480, 640x360, 426x240 \n Supported FPS: 10, 20, 24, 24 NTSC, 25, 25 PAL, 29.97, 30 \nSupports multi-streaming across different platforms, but only single-channel streams between BAND channels ",
+      "ID": "Resolusi yang didukung: 1280x720, 854x480, 640x360, 426x240 \nFPS yang didukung: 10, 20, 24, 24 NTSC, 25, 25 PAL, 29.97, 30 \nMendukung multi-streaming di semua platform yang berbeda, tetapi hanya streaming satu saluran di antara saluran BAND",
+      "PT": "Resoluções com suporte: 1280x720, 854x480, 640x360, 426x240 \nFPS com suporte: 10, 20, 24, 24 NTSC, 25, 25 PAL, 29.97, 30 \nSuporta multi-streaming em diferentes plataformas, mas apenas streams de canal único entre os canais da BAND.",
+      "JA": "出力可能解像度：1280×720、854×480、640×360、426×240 \n出力可能FPS：10、20、24、24 NTSC、25、25 PAL、29.97、30 \n他のプラットフォームとのマルチ送出はサポートしていますが、BANDチャンネル間で同時に送出できるチャンネルは1つだけです。",
+      "ES": "Resoluciones admitidas: 1280x720, 854x480, 640x360, 426x240 \nFPS admitidos: 10, 20, 24, 24 NTSC, 25, 25 PAL, 29,97, 30 \nAdmite emisión múltiple en diferentes plataformas, pero solo emisiones de un solo canal entre canales BAND",
+      "VI": "Supported resolutions: 1280x720, 854x480, 640x360, 426x240 \n Supported FPS: 10, 20, 24, 24 NTSC, 25, 25 PAL, 29.97, 30 \nSupports multi-streaming across different platforms, but only single-channel streams between BAND channels"
+    }
+  },
+  {
+    "id": "kakaoTV",
+    "channel_name": "kakaoTV",
+    "data_type": "3",
+    "PreferResolution": "1920x1080 • 30fps",
+    "AllResolutionDecription": {
+      "KO": "추가 요구 사항 없음",
+      "EN": "No additional requirements",
+      "ID": "Tidak ada persyaratan tambahan",
+      "PT": "Sem requisitos adicionais",
+      "JA": "追加要件なし",
+      "ES": "No hay requisitos adicionales",
+      "VI": "Không có yêu cầu bổ sung"
+    }
+  },
+  {
+    "id": "NaverCloudPlatform",
+    "channel_name": "Naver Cloud Platform",
+    "data_type": "3",
+    "PreferResolution": "1920x1080 • 30fps",
+    "AllResolutionDecription": {
+      "KO": "추가 요구 사항 없음",
+      "EN": "No additional requirements",
+      "ID": "Tidak ada persyaratan tambahan",
+      "PT": "Sem requisitos adicionais",
+      "JA": "追加要件なし",
+      "ES": "No hay requisitos adicionales",
+      "VI": "Không có yêu cầu bổ sung"
+    }
+  },
+  {
+    "id": "Instagram",
+    "channel_name": "Instagram",
+    "data_type": "3",
+    "PreferResolution": "1080x1920 • 30fps",
+    "AllResolutionDecription": {
+      "KO": "추가 요구 사항 없음",
+      "EN": "No additional requirements",
+      "ID": "Tidak ada persyaratan tambahan",
+      "PT": "Sem requisitos adicionais",
+      "JA": "追加要件なし",
+      "ES": "No hay requisitos adicionales",
+      "VI": "Không có yêu cầu bổ sung"
+    }
+  }
+]

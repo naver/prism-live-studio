@@ -1,0 +1,11 @@
+
+#spLoadingIcon {
+    background: transparent;
+}
+
+#spLoadingText {
+    background: transparent;
+	color: var(--text);
+	font-weight: 400;
+	font-size: 14px;
+}

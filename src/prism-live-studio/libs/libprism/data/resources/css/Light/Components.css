@@ -1,0 +1,70 @@
+QPushButton {
+	border-radius:3px;
+	min-height:38px;
+	max-height:38px;
+	height: 38px;
+	font-size:14px;
+	font-weight: normal;
+}
+QPushButton[For="SelectPath"] {
+	border-image:url("libprism:images/Dark/browser/ic_browse_normal.svg");
+	min-width:32px;
+	max-width:32px;
+	min-height:32px;
+	max-height:32px;
+	padding:0;
+}
+QPushButton[For="SelectPath"]:hover {
+	border-image:url("libprism:images/Dark/browser/ic_browse_over.svg");
+}
+QPushButton[For="SelectPath"]:pressed {
+	border-image:url("libprism:images/Dark/browser/ic_browse_click.svg");
+}
+QPushButton[For="SelectPath"]:disabled {
+	border-image:url("libprism:images/Dark/browser/ic_browse_disable.svg");
+}
+::corner {
+	border:none;
+}
+QScrollArea {
+	border: none;
+}
+QScrollBar:vertical {
+	width:10px;
+    margin:0px;
+	border:none;
+}
+QScrollBar::handle:vertical {
+	min-height:20px;
+	border-radius:3px;
+	border:none;
+    margin:0px 2px;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+	border:none;
+    background: none;
+	height:0px;
+}
+QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical, QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+	border:none;
+	background: none;
+}
+QScrollBar:horizontal {
+	height:10px;
+    margin:0px;
+}
+QScrollBar::handle:horizontal {
+	min-width:20px;
+	border-radius:3px;
+	border:none;
+    margin:2px 0;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+	border:none;
+    background: none;
+	width:0px;
+}
+QScrollBar::left-arrow:horizontal, QScrollBar::right-arrow:horizontal, QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+	border:none;
+    background: none;
+}

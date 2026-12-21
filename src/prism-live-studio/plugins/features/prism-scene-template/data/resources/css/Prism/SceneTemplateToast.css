@@ -1,0 +1,19 @@
+SceneTemplateContainer SceneTemplateMainScene #toastView #closeBtn {
+    image: url("prism-scene-template:images/Dark/scene-template/btn_close_normal.svg");
+}
+
+SceneTemplateContainer SceneTemplateMainScene #toastView #closeBtn:hover {
+    image: url("prism-scene-template:images/Dark/scene-template/btn_close_over.svg");
+}
+
+SceneTemplateContainer SceneTemplateMainScene #toastView #closeBtn:pressed {
+    image: url("prism-scene-template:images/Dark/scene-template/btn_close_click.svg");
+}
+
+SceneTemplateContainer SceneTemplateMainScene #toastView #closeBtn:disabled {
+    image: url("prism-scene-template:images/Dark/scene-template/btn_close_disable.svg");
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #returnButton[status="clicked"] {
+    border-color: var(--button_border_focus);
+}

@@ -1,0 +1,19 @@
+diff --git a/plugins/decklink-captions/data/locale/en-US.ini b/plugins/decklink-captions/data/locale/en-US.ini
+new file mode 100644
+--- /dev/null
++++ b/plugins/decklink-captions/data/locale/en-US.ini
+@@ -0,0 +1,3 @@
++"Decklink Captions"="DeckLink Captions"
++Captions="Captions"
++Captions.Source="Caption source"
+diff --git a/plugins/decklink-output-ui/data/locale/en-US.ini b/plugins/decklink-output-ui/data/locale/en-US.ini
+new file mode 100644
+--- /dev/null
++++ b/plugins/decklink-output-ui/data/locale/en-US.ini
+@@ -0,0 +1,6 @@
++"Decklink Output"="DeckLink Output"
++DecklinkOutput="DeckLink Output"
++Output="Output"
++Start="Start"
++Stop="Stop"
++PreviewOutput="Preview Output"

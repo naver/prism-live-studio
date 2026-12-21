@@ -1,0 +1,273 @@
+/* Loaded once via pls_add_css(this, {"SceneTemplateContainer"}) from SceneTemplateContainer's
+ * constructor; Qt stylesheet cascade applies these rules to every descendant widget in this
+ * plugin's widget tree (MainScene/DetailScene/MainSceneItem/BorderLabel/Toast all live under it).
+ * Sizes already fixed via .ui files or setFixedSize()/setFixedHeight() in code are intentionally
+ * NOT repeated here, to avoid two sources of truth for the same value. */
+
+/* SceneTemplateContainer must keep PRISM's own fixed dark background regardless of the
+ * app-wide theme (dark/System-light). Without this rule the dialog's own background falls
+ * through to the app-level QDialog { background-color: var(--bg_window); } rule applied by
+ * OBSApp::SetTheme, which turns light under a light/System theme. */
+SceneTemplateContainer {
+    background-color: var(--bg_window);
+}
+
+/* SceneTemplateImageView's .ui configures a black autoFillBackground palette AND sets
+ * Qt::WA_StyledBackground (SceneTemplateWidgets.cpp). Once any ancestor has a stylesheet
+ * (pls_add_css above), WA_StyledBackground hands this widget's background painting over to the
+ * style sheet engine, which overrides that palette -- so the black background must be
+ * re-declared here explicitly, matching the original PLSSceneTemplateContainer.css intent. */
+SceneTemplateContainer SceneTemplateImageView {
+}
+
+/* Keep the detail page's image preview background aligned with MediaRender's video background.
+ * Scope this to the main preview so gallery thumbnails retain their existing appearance. */
+SceneTemplateContainer SceneTemplateDetailScene #mainSceneImageView {
+    background-color: var(--bg_preview);
+}
+
+SceneTemplateContainer SceneTemplateMainScene #mainSceneTitle {
+    font-weight: normal;
+
+    font-size: 12px;
+}
+
+/* Targets the two QComboBox instances by objectName rather than by a bare QComboBox class
+ * selector, so that any other QComboBox added to this dialog later doesn't silently inherit this scene-template-
+ * specific font/size override. Missing the font rule left the combo boxes on the OS/Qt default
+ * font size, which clipped text inside their fixed 140x30 box. SceneTemplateMainScene.cpp
+ * enforces the combo and popup item geometry after Components.css is applied, because QSS size
+ * properties participate in the combo box model and can make the closed combo wider than its
+ * popup. */
+SceneTemplateContainer SceneTemplateMainScene #mainSceneComboBox {
+    font-size: 12px;
+
+    min-height: 30px;
+    max-height: 30px;
+}
+
+SceneTemplateContainer SceneTemplateMainScene #scrollArea,
+SceneTemplateContainer SceneTemplateMainScene #scrollAreaWidgetContents,
+SceneTemplateContainer SceneTemplateDetailScene #scrollArea,
+SceneTemplateContainer SceneTemplateDetailScene #scrollAreaWidgetContents {
+    border: none;
+    outline: none;
+
+}
+
+SceneTemplateContainer SceneTemplateMainSceneItem {
+    border-radius: 3px;
+    background-color: var(--bg_preview);
+}
+
+SceneTemplateContainer SceneTemplateMainSceneItem #nameLabel {
+    font-weight: bold;
+
+    font-size: 14px;
+    background-color: transparent;
+}
+
+SceneTemplateContainer SceneTemplateMainSceneItem #resolutionLabel,
+SceneTemplateContainer SceneTemplateMainSceneItem #sceneCountLabel {
+    font-weight: normal;
+
+    font-size: 11px;
+    background-color: transparent;
+}
+
+SceneTemplateContainer SceneTemplateMainSceneItem #roundLabel {    background-color: transparent;
+}
+
+SceneTemplateContainer #installButton {
+    padding: 0px;
+    margin: 0px;
+}
+
+SceneTemplateContainer #installButton:hover {
+}
+
+SceneTemplateContainer #installButton:pressed {
+}
+
+SceneTemplateContainer #installButton:disabled {
+}
+
+SceneTemplateContainer #installButton #installLabel {
+    font-size: 14px;
+    font-weight: normal;
+
+
+
+    background-color: transparent;
+}
+
+SceneTemplateContainer #installButton #installLabel[enable="false"] {
+}
+
+SceneTemplateContainer SceneTemplateMainSceneItem #detailButton {
+    font-size: 14px;
+    font-weight: normal;
+    border-radius: 3px;
+
+
+    padding: 0px;
+    margin: 0px;
+}
+
+SceneTemplateContainer SceneTemplateMainSceneItem #detailButton:hover {
+}
+
+SceneTemplateContainer SceneTemplateMainSceneItem #detailButton:disabled {
+
+}
+
+SceneTemplateContainer SceneTemplateMainSceneItem #detailButton:pressed {
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #returnButton {
+    border: 1px solid var(--white1);
+    border-radius: 3px;
+    background-color: transparent;
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #returnButton[status="hover"] {
+    border-color: transparent;
+    background-color: var(--button_bg_hover);
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #returnButton[status="clicked"] {
+    background-color: var(--button_bg_down);
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #returnButton #returnLabel {
+    font-size: 12px;
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #detailSceneNameLabel {
+    font-size: 32px;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #detailResolutionLabel,
+SceneTemplateContainer SceneTemplateDetailScene #detailSceneCountLabel {
+    font-size: 12px;
+    font-weight: bold;
+
+
+
+    background-color: transparent;
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #detailSceneRoundLabel {    background-color: transparent;
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #detailSceneTipButton {    background-color: transparent;
+    border: none;
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #chooseListFrame {    background-color: transparent;
+}
+
+SceneTemplateContainer SceneTemplateDetailScene #chooseListFrame MediaRender,
+SceneTemplateContainer SceneTemplateDetailScene #chooseListFrame SceneTemplateImageView {
+    border-radius: 3px;
+    border: none;
+}
+
+SceneTemplateContainer SceneTemplateBorderLabel {    background-color: transparent;
+}
+
+/* Selected-border is painted directly in SceneTemplateBorderLabel::paintEvent() (see
+ * SceneTemplateWidgets.cpp), not via a QSS attribute selector: it must be drawn after this
+ * label's own pixmap (SceneTemplateImageView's imageLabel sets a full-size scaled pixmap that
+ * would otherwise paint over a stylesheet-drawn border. */
+
+SceneTemplateContainer SceneTemplateBorderLabel #labelAIBadge {    background-color: transparent;
+}
+
+/* Main-page loading text is rendered by libprism's PLSTextLoadingView (already styled white
+ * internally); only the retry label below is this plugin's own widget. */
+SceneTemplateContainer SceneTemplateMainScene #labelRetry {
+    font-size: 14px;
+}
+
+SceneTemplateContainer SceneTemplateMainScene #buttonRetry {
+    padding: 0;
+
+    font-size: 12px;
+    border: 1px solid var(--input_border);
+    border-radius: 3px;
+}
+
+SceneTemplateContainer SceneTemplateMainScene #buttonRetry:hover {
+
+
+    border-color: var(--text_muted);
+}
+
+SceneTemplateContainer SceneTemplateMainScene #buttonRetry:pressed {
+
+
+    border-color: var(--button_border);
+}
+
+SceneTemplateContainer #toastView {
+    min-width: 325px;
+    max-width: 325px;
+    border-radius: 3px;
+    background-color: var(--button_bg_down);
+    border: 1px solid var(--button_border);
+
+}
+
+SceneTemplateContainer #toastView #descLabel {    background: transparent;
+    font-size: 14px;
+    color: var(--text);
+}
+
+SceneTemplateContainer #toastView #closeBtn {    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+QPushButton#refreshBtn,
+QPushButton#refreshBtn:hover,
+QPushButton#refreshBtn:pressed,
+QPushButton#refreshBtn:disabled {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 16px;
+    max-width: 16px;
+    width: 16px;
+    min-height: 16px;
+    max-height: 16px;
+    height: 16px;
+}
+
+/* Refresh icons and the in-flight spinner are set through QPushButton::setIcon(). */
+
+SceneTemplateContainer #toastView #closeBtn {
+    min-width: 16px;
+    max-width: 16px;
+    width: 16px;
+    min-height: 16px;
+    max-height: 16px;
+    height: 16px;
+    image: url("prism-scene-template:images/Dark/scene-template/btn_close_normal.svg");
+}
+
+SceneTemplateContainer #toastView #closeBtn:hover {
+    image: url("prism-scene-template:images/Dark/scene-template/btn_close_over.svg");
+}
+
+SceneTemplateContainer #toastView #closeBtn:pressed {
+    image: url("prism-scene-template:images/Dark/scene-template/btn_close_click.svg");
+}
+
+SceneTemplateContainer #toastView #closeBtn:disabled {
+    image: url("prism-scene-template:images/Dark/scene-template/btn_close_disable.svg");
+}

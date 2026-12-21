@@ -1,0 +1,13 @@
+diff --git a/frontend/widgets/OBSBasic.cpp b/frontend/widgets/OBSBasic.cpp
+index deb670ad2c6337bbfaca6fd7c0b1057e5cd694f4..765acfcbc09ac0d72695a98732c738f9b80671cb 100644
+--- a/frontend/widgets/OBSBasic.cpp
++++ b/frontend/widgets/OBSBasic.cpp
+@@ -2133,7 +2133,7 @@ void OBSBasic::UpdateTitleBar()
+ 	const char *profile = config_get_string(App()->GetUserConfig(), "Basic", "Profile");
+ 	const char *sceneCollection = config_get_string(App()->GetUserConfig(), "Basic", "SceneCollection");
+ 
+-	name << "OBS ";
++	name << "PRISM Live Studio BETA - OBS ";
+ 	if (previewProgramMode) {
+ 		name << "Studio ";
+ 	}

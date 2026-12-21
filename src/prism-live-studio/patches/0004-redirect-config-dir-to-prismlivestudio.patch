@@ -1,0 +1,189 @@
+diff --git a/frontend/OBSApp.cpp b/frontend/OBSApp.cpp
+index 5bb06da06ab28b081e069fcd3c4610445a3cf36a..d28e11697e3bdf51d6a476e982f6663d824f3281 100644
+--- a/frontend/OBSApp.cpp
++++ b/frontend/OBSApp.cpp
+@@ -456,9 +456,9 @@ static bool MakeUserDirs()
+ 	return true;
+ }
+ 
+-constexpr std::string_view OBSProfileSubDirectory = "obs-studio/basic/profiles";
+-constexpr std::string_view OBSScenesSubDirectory = "obs-studio/basic/scenes";
+-constexpr std::string_view OBSPluginManagerSubDirectory = "obs-studio/plugin_manager";
++constexpr std::string_view OBSProfileSubDirectory = "PRISMLiveStudio/basic/profiles";
++constexpr std::string_view OBSScenesSubDirectory = "PRISMLiveStudio/basic/scenes";
++constexpr std::string_view OBSPluginManagerSubDirectory = "PRISMLiveStudio/plugin_manager";
+ 
+ static bool MakeUserProfileDirs()
+ {
+@@ -611,7 +611,7 @@ bool OBSApp::InitGlobalConfig()
+ 
+ bool OBSApp::InitUserConfig(std::filesystem::path &userConfigLocation, uint32_t lastVersion)
+ {
+-	const std::string userConfigFile = userConfigLocation.u8string() + "/obs-studio/user.ini";
++	const std::string userConfigFile = userConfigLocation.u8string() + "/PRISMLiveStudio/user.ini";
+ 
+ 	int errorCode = userConfig.Open(userConfigFile.c_str(), CONFIG_OPEN_ALWAYS);
+ 
+@@ -671,8 +671,8 @@ void OBSApp::MigrateLegacySettings(const uint32_t lastVersion)
+ 	}
+ }
+ 
+-static constexpr string_view OBSGlobalIniPath = "/obs-studio/global.ini";
+-static constexpr string_view OBSUserIniPath = "/obs-studio/user.ini";
++static constexpr string_view OBSGlobalIniPath = "/PRISMLiveStudio/global.ini";
++static constexpr string_view OBSUserIniPath = "/PRISMLiveStudio/user.ini";
+ 
+ bool OBSApp::MigrateGlobalSettings()
+ {
+@@ -983,7 +983,7 @@ static void move_basic_to_profiles(void)
+ 	}
+ 
+ 	const std::filesystem::path profilesPath =
+-		App()->userProfilesLocation / std::filesystem::u8path("obs-studio/basic/profiles");
++		App()->userProfilesLocation / std::filesystem::u8path("PRISMLiveStudio/basic/profiles");
+ 
+ 	if (std::filesystem::exists(profilesPath)) {
+ 		return;
+@@ -1047,7 +1047,7 @@ static void move_basic_to_scene_collections(void)
+ 	}
+ 
+ 	const std::filesystem::path sceneCollectionPath =
+-		App()->userScenesLocation / std::filesystem::u8path("obs-studio/basic/scenes");
++		App()->userScenesLocation / std::filesystem::u8path("PRISMLiveStudio/basic/scenes");
+ 
+ 	if (std::filesystem::exists(sceneCollectionPath)) {
+ 		return;
+@@ -1723,8 +1723,43 @@ vector<pair<string, string>> GetLocaleNames()
+ #define ALLOW_PORTABLE_MODE 0
+ #endif
+ 
++static std::string RedirectPrismConfigName(const char *name)
++{
++	static constexpr string_view oldPrefix = "obs-studio";
++	static constexpr string_view newPrefix = "PRISMLiveStudio";
++	static constexpr string_view pluginsMarker = "plugins";
++
++	string_view nameView(name);
++	if (nameView.size() < oldPrefix.size() || nameView.substr(0, oldPrefix.size()) != oldPrefix)
++		return string(name);
++
++	if (nameView.size() == oldPrefix.size())
++		return string(newPrefix);
++
++	char sep = nameView[oldPrefix.size()];
++	if (sep != '/' && sep != '\\')
++		return string(name);
++
++	string_view remainder = nameView.substr(oldPrefix.size() + 1);
++	if (remainder.substr(0, pluginsMarker.size()) == pluginsMarker &&
++	    (remainder.size() == pluginsMarker.size() || remainder[pluginsMarker.size()] == '/' ||
++	     remainder[pluginsMarker.size()] == '\\'))
++		return string(name);
++
++	string redirected;
++	redirected.reserve(newPrefix.size() + 1 + remainder.size());
++	redirected.append(newPrefix).push_back(sep);
++	redirected.append(remainder);
++	return redirected;
++}
++
+ int GetAppConfigPath(char *path, size_t size, const char *name)
+ {
++	string redirectedName;
++	if (name && *name) {
++		redirectedName = RedirectPrismConfigName(name);
++		name = redirectedName.c_str();
++	}
+ #if ALLOW_PORTABLE_MODE
+ 	if (portable_mode) {
+ 		if (name && *name) {
+@@ -1742,6 +1777,11 @@ int GetAppConfigPath(char *path, size_t size, const char *name)
+ 
+ char *GetAppConfigPathPtr(const char *name)
+ {
++	string redirectedName;
++	if (name && *name) {
++		redirectedName = RedirectPrismConfigName(name);
++		name = redirectedName.c_str();
++	}
+ #if ALLOW_PORTABLE_MODE
+ 	if (portable_mode) {
+ 		char path[512];
+diff --git a/frontend/OBSApp_Themes.cpp b/frontend/OBSApp_Themes.cpp
+index 653c529a32ad916da0f00a96243a7805b484d40c..e5f7f3841af8117a467cd8e600a3a44621f2b6fb 100644
+--- a/frontend/OBSApp_Themes.cpp
++++ b/frontend/OBSApp_Themes.cpp
+@@ -477,7 +477,7 @@ void OBSApp::FindThemes()
+ 	}
+ 
+ 	{
+-		const std::string themeDir = App()->userConfigLocation.u8string() + "/obs-studio/themes";
++		const std::string themeDir = App()->userConfigLocation.u8string() + "/PRISMLiveStudio/themes";
+ 
+ 		QDirIterator it(QString::fromStdString(themeDir), filters, QDir::Files);
+ 
+diff --git a/frontend/importer/OBSImporter.cpp b/frontend/importer/OBSImporter.cpp
+index 4a90722b769588f1fa19dfddc8bdbd6322fcfb3d..d51faa15e38b33f3a12912450609a0ed1b177c91 100644
+--- a/frontend/importer/OBSImporter.cpp
++++ b/frontend/importer/OBSImporter.cpp
+@@ -165,7 +165,7 @@ bool GetUnusedName(std::string &name)
+ 	return true;
+ }
+ 
+-constexpr std::string_view OBSSceneCollectionPath = "obs-studio/basic/scenes/";
++constexpr std::string_view OBSSceneCollectionPath = "PRISMLiveStudio/basic/scenes/";
+ 
+ void OBSImporter::importCollections()
+ {
+diff --git a/frontend/plugin-manager/PluginManager.cpp b/frontend/plugin-manager/PluginManager.cpp
+index 5cd351d453bdc21a345da3628545aede87c487d7..ef0249b7e14c5cbaa5177a0b49909b881ed891be 100644
+--- a/frontend/plugin-manager/PluginManager.cpp
++++ b/frontend/plugin-manager/PluginManager.cpp
+@@ -62,7 +62,7 @@ void addModuleToPluginManagerImpl(void *param, obs_module_t *newModule)
+ 	}
+ }
+ 
+-constexpr std::string_view OBSPluginManagerPath = "obs-studio/plugin_manager";
++constexpr std::string_view OBSPluginManagerPath = "PRISMLiveStudio/plugin_manager";
+ constexpr std::string_view OBSPluginManagerModulesFile = "modules.json";
+ 
+ void PluginManager::preLoad()
+diff --git a/frontend/widgets/OBSBasic_MainControls.cpp b/frontend/widgets/OBSBasic_MainControls.cpp
+index 40b3aef444b4185642893a9495621363d1fb6f0a..8bd3c94156a772bcb57f938fa4931b3c4dc45cc4 100644
+--- a/frontend/widgets/OBSBasic_MainControls.cpp
++++ b/frontend/widgets/OBSBasic_MainControls.cpp
+@@ -464,7 +464,7 @@ void OBSBasic::on_actionReleaseNotes_triggered()
+ 
+ void OBSBasic::on_actionShowSettingsFolder_triggered()
+ {
+-	const std::string userConfigPath = App()->userConfigLocation.u8string() + "/obs-studio";
++	const std::string userConfigPath = App()->userConfigLocation.u8string() + "/PRISMLiveStudio";
+ 	const QString userConfigLocation = QString::fromStdString(userConfigPath);
+ 
+ 	QDesktopServices::openUrl(QUrl::fromLocalFile(userConfigLocation));
+diff --git a/frontend/widgets/OBSBasic_Profiles.cpp b/frontend/widgets/OBSBasic_Profiles.cpp
+index 836be77ac0743d8fa3523bdb69fa5187be244cad..65345cf321db8c23e33422ca0004be93e6593b52 100644
+--- a/frontend/widgets/OBSBasic_Profiles.cpp
++++ b/frontend/widgets/OBSBasic_Profiles.cpp
+@@ -29,7 +29,7 @@
+ 
+ // MARK: Constant Expressions
+ 
+-constexpr std::string_view OBSProfilePath = "/obs-studio/basic/profiles/";
++constexpr std::string_view OBSProfilePath = "/PRISMLiveStudio/basic/profiles/";
+ constexpr std::string_view OBSProfileSettingsFile = "basic.ini";
+ 
+ // MARK: Forward Declarations
+diff --git a/frontend/widgets/OBSBasic_SceneCollections.cpp b/frontend/widgets/OBSBasic_SceneCollections.cpp
+index fbbcc37b5d9725362a2b2ab9dfdbc9d16b6a6fa0..f55e1add23bd7bdaf44203f80967ee536c3badc0 100644
+--- a/frontend/widgets/OBSBasic_SceneCollections.cpp
++++ b/frontend/widgets/OBSBasic_SceneCollections.cpp
+@@ -42,7 +42,7 @@ using SceneCollection = OBS::SceneCollection;
+ 
+ // MARK: Constant Expressions
+ 
+-static constexpr std::string_view SceneCollectionPath = "/obs-studio/basic/scenes/";
++static constexpr std::string_view SceneCollectionPath = "/PRISMLiveStudio/basic/scenes/";
+ 
+ namespace DataKeys {
+ static constexpr std::string_view AbsoluteCoordinates = "AbsoluteCoordinates";

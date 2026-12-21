@@ -1,0 +1,14 @@
+diff --git a/libobs/obs.c b/libobs/obs.c
+index 0058e0c80..9e4aba7fb 100644
+--- a/libobs/obs.c
++++ b/libobs/obs.c
+@@ -2359,6 +2359,9 @@ static obs_source_t *obs_load_source_type(obs_data_t *source_data, bool is_priva
+ 	obs_data_set_default_bool(source_data, "monitoring_enabled", false);
+ 	if (prev_ver < MAKE_SEMANTIC_VERSION(33, 0, 0)) {
+ 		obs_data_set_bool(source_data, "monitoring_enabled", monitoring_type != OBS_MONITORING_TYPE_NONE);
++		/* Preserve monitor-only behavior without discarding saved output tracks. */
++		if (monitoring_type == OBS_MONITORING_TYPE_MONITOR_ONLY)
++			obs_source_set_muted(source, true);
+ 	}
+ 	obs_source_set_monitoring_enabled(source, obs_data_get_bool(source_data, "monitoring_enabled"));
+ 

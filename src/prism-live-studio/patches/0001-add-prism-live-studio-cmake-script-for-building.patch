@@ -1,0 +1,48 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7ae561131..461bb1cbd 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -32,6 +32,11 @@ add_subdirectory(plugins)
+ 
+ add_subdirectory(test/test-input)
+ 
++add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../prism-live-studio ${CMAKE_CURRENT_BINARY_DIR}/prism-live-studio)
++
++# PRISM registers additional built-in modules after OBS plugins. Refresh the final core list.
++set_obs_core_modules()
++
+ add_subdirectory(frontend)
+ 
+ message_configuration()
+diff --git a/frontend/cmake/windows/obs.rc.in b/frontend/cmake/windows/obs.rc.in
+index 6115c4e52..e06ecc15b 100644
+--- a/frontend/cmake/windows/obs.rc.in
++++ b/frontend/cmake/windows/obs.rc.in
+@@ -1,19 +1,20 @@
+-IDI_ICON1 ICON DISCARDABLE "cmake/windows/obs-studio.ico"
++IDI_ICON1 ICON DISCARDABLE "${CMAKE_SOURCE_DIR}/../prism-live-studio/cmake/bundle/PRISMLiveStudio.ico"
+ 
+ 1 VERSIONINFO
+-FILEVERSION ${OBS_VERSION_MAJOR},${OBS_VERSION_MINOR},${OBS_VERSION_PATCH},0
++FILEVERSION ${PRISM_WINDOWS_VERSION_TUPLE}
++PRODUCTVERSION ${PRISM_WINDOWS_VERSION_TUPLE}
+ BEGIN
+   BLOCK "StringFileInfo"
+   BEGIN
+     BLOCK "040904B0"
+     BEGIN
+-      VALUE "CompanyName", "OBS"
+-      VALUE "FileDescription", "OBS Studio"
+-      VALUE "FileVersion", "${OBS_VERSION_CANONICAL}"
++      VALUE "CompanyName", "Naver"
++      VALUE "FileDescription", "PRISM Live Studio"
++      VALUE "FileVersion", "${PRISM_WINDOWS_VERSION}"
+       VALUE "InternalName", "obs"
+       VALUE "OriginalFilename", "obs"
+-      VALUE "ProductName", "OBS Studio"
+-      VALUE "ProductVersion", "${OBS_VERSION_CANONICAL}"
++      VALUE "ProductName", "PRISMLiveStudio"
++      VALUE "ProductVersion", "${PRISM_WINDOWS_VERSION}"
+       VALUE "Comments", "Free and open source software for video recording and live streaming"
+       VALUE "LegalCopyright", "${OBS_LEGAL_COPYRIGHT}"
+     END

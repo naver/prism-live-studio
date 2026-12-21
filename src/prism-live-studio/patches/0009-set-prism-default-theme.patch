@@ -1,0 +1,10 @@
+diff --git a/frontend/cmake/templates/ui-config.h.in b/frontend/cmake/templates/ui-config.h.in
+index bbe00634749b1cced504256d14f666b2862a377f..bfed5f08e8efaaf278531ed9f948adb2e0ab0223 100644
+--- a/frontend/cmake/templates/ui-config.h.in
++++ b/frontend/cmake/templates/ui-config.h.in
+@@ -13,4 +13,4 @@
+ #define YOUTUBE_CLIENTID_HASH 0x@YOUTUBE_CLIENTID_HASH@
+ #define YOUTUBE_SECRET_HASH   0x@YOUTUBE_SECRET_HASH@
+ 
+-#define DEFAULT_THEME "com.obsproject.Yami.Original"
++#define DEFAULT_THEME "com.obsproject.Yami.Prism"

@@ -1,0 +1,317 @@
+PLSChannelsArea {
+    border: none;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+    padding: 0px;
+    margin: 0px;
+}
+    PLSChannelsArea #HeaderFrame {
+        margin: 0px;
+        padding: 0px;
+        background-color: var(--bg_window);
+        border: none;
+    }
+    PLSChannelsArea #MyChannelsTitleLabel {
+        margin: 0px;
+        padding: 0px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    PLSChannelsArea #AddChannelIconButton {
+        margin: 0px;
+        padding: 0px;
+        border: none;
+        background-color: transparent;
+        color: transparent;
+        min-height: 22px;
+        max-height: 22px;
+        min-width: 22px;
+        max-width: 22px;
+        image-position: center center;
+        image: url("prism-platform:images/Dark/channel-dashboard/icon_addsource_normal.svg");
+    }
+        PLSChannelsArea #AddChannelIconButton:hover {
+            image: url("prism-platform:images/Dark/channel-dashboard/icon_addsource_hover.svg");
+        }
+        PLSChannelsArea #AddChannelIconButton:pressed {
+            image: url("prism-platform:images/Dark/channel-dashboard/icon_addsource_click.svg");
+        }
+        PLSChannelsArea #AddChannelIconButton:disabled {
+            image: url("prism-platform:images/Dark/channel-dashboard/icon_addsource_disable.svg");
+        }
+    PLSChannelsArea #MidFrame,
+    PLSChannelsArea #NormalDisFrame,
+    PLSChannelsArea #CapsulesFrame,
+    PLSChannelsArea #ChannelScrollArea,
+    PLSChannelsArea #scrollAreaWidgetContents {
+        border: none;
+        padding: 0px;
+        margin: 0px;
+    }
+        PLSChannelsArea #MidFrame:disabled {
+            qproperty-windowOpacity: 0.4;
+        }
+ChannelCapsule {
+    background-color: var(--grey4);
+    image: none;
+    margin: 0px;
+    border: none;
+    padding: 0px;
+    border-radius: 3px;
+}
+    ChannelCapsule #HeaderPart {
+        margin: 0px;
+        padding: 0px;
+    }
+    ChannelCapsule ComplexHeaderIcon {
+        margin: 0px;
+        padding: 0px;
+        qproperty-minimumSize: 36px 36px;
+        qproperty-maximumSize: 36px 36px;
+        background-color: transparent;
+        color: transparent;
+    }
+    ChannelCapsule #InfoPart {
+        padding: 0px;
+        margin: 0px;
+        margin-left: 3px;
+        margin-right: 0px;
+        background-color: transparent;
+        image: none;
+    }
+    ChannelCapsule #UserName {
+        padding: 0px;
+        margin: 0px;
+        font-size: 12px;
+        font-weight: bold;
+        font-style: normal;
+    }
+    ChannelCapsule #CatogeryName {
+        padding: 0px;
+        margin: 0px;
+        font-size: 12px;
+        font-weight: normal;
+        font-style: normal;
+    }
+    ChannelCapsule #ErrorLabel {
+        max-width: 130px;
+        min-height: 40px;
+        max-height: 40px;
+        padding: 0px;
+        margin: 0px;
+        font-size: 12px;
+        font-weight: normal;
+        font-style: normal;
+    }
+    ChannelCapsule #OutputDirection {
+        margin: 0px;
+        margin-left: 5px;
+        padding: 0px;
+        min-height: 15px;
+        max-height: 15px;
+        min-width: 15px;
+        max-width: 15px;
+        background-color: transparent;
+    }
+ChannelConfigPannel {
+    margin-top: 1px;
+    padding: 0px;
+    border: none;
+    border-radius: 3px;
+    background-color: transparent;
+}
+    ChannelConfigPannel * {
+        padding: 0px;
+        margin: 0px;
+    }
+    ChannelConfigPannel #EnableSwitch {
+        min-height: 17px;
+        max-height: 17px;
+        max-width: 28px;
+        min-width: 28px;
+        border: none;
+        background-color: transparent;
+        color: transparent;
+    }
+        ChannelConfigPannel #EnableSwitch:checked {
+            image: url("prism-platform:images/Prism/channels/slider-on.svg");
+        }
+            ChannelConfigPannel #EnableSwitch:checked:hover {
+                image: url("prism-platform:images/Prism/channels/slider-on-over.svg");
+            }
+            ChannelConfigPannel #EnableSwitch:checked:disabled {
+                image: url("prism-platform:images/Prism/channels/slider-on-disable.svg");
+            }
+            ChannelConfigPannel #EnableSwitch:checked:pressed {
+                image: url("prism-platform:images/Prism/channels/slider-on-click.svg");
+            }
+        ChannelConfigPannel #EnableSwitch:!checked {
+            image: url("prism-platform:images/Dark/channels/slider-off-default.svg");
+        }
+            ChannelConfigPannel #EnableSwitch:!checked:hover {
+                image: url("prism-platform:images/Dark/channels/slider-off-over.svg");
+            }
+            ChannelConfigPannel #EnableSwitch:!checked:pressed {
+                image: url("prism-platform:images/Dark/channels/slider-off-click.svg");
+            }
+            ChannelConfigPannel #EnableSwitch:!checked:disabled {
+                image: url("prism-platform:images/Dark/channels/slider-off-disable.svg");
+            }
+    ChannelConfigPannel #dualOutputBtn {
+        margin: 0px;
+        padding: 0px;
+        border: none;
+        background-color: transparent;
+        min-height: 22px;
+        max-height: 22px;
+        max-width: 35px;
+        min-width: 35px;
+    }
+    ChannelConfigPannel #arrowIconLabel {
+        max-width: 9px;
+        min-width: 9px;
+        min-height: 9px;
+        max-height: 9px;
+        padding-left: 2px;
+        padding-right: 2px;
+        padding-top: 6px;
+        padding-bottom: 7px;
+        border: none;
+        image: url("prism-platform:images/Dark/channel-dashboard/btn_cd_layeropen_normal.svg");
+    }
+        ChannelConfigPannel #arrowIconLabel[state="normal"] {
+            image: url("prism-platform:images/Dark/channel-dashboard/btn_cd_layeropen_normal.svg");
+        }
+        ChannelConfigPannel #arrowIconLabel[state="hover"] {
+            image: url("prism-platform:images/Dark/channel-dashboard/btn_cd_layeropen_over.svg");
+        }
+        ChannelConfigPannel #arrowIconLabel[state="pressed"] {
+            image: url("prism-platform:images/Dark/channel-dashboard/btn_cd_layeropen_click.svg");
+        }
+        ChannelConfigPannel #arrowIconLabel[state="disabled"] {
+            image: url("prism-platform:images/Dark/channel-dashboard/btn_cd_layeropen_disable.svg");
+        }
+    ChannelConfigPannel #dualOutputIconLabel {
+        max-width: 22px;
+        min-width: 22px;
+        min-height: 22px;
+        max-height: 22px;
+        border: none;
+        background-color: transparent;
+    }
+        ChannelConfigPannel #dualOutputIconLabel[orientation="H"][state="normal"] {
+            image: url("prism-platform:images/Dark/dualoutput/dualoutput_horizontal_normal.svg");
+        }
+        ChannelConfigPannel #dualOutputIconLabel[orientation="H"][state="hover"] {
+            image: url("prism-platform:images/Dark/dualoutput/dualoutput_horizontal_hover.svg");
+        }
+        ChannelConfigPannel #dualOutputIconLabel[orientation="H"][state="pressed"] {
+            image: url("prism-platform:images/Dark/dualoutput/dualoutput_horizontal_pressed.svg");
+        }
+        ChannelConfigPannel #dualOutputIconLabel[orientation="H"][state="disabled"] {
+            image: url("prism-platform:images/Dark/dualoutput/dualoutput_horizontal_disabled.svg");
+        }
+        ChannelConfigPannel #dualOutputIconLabel[orientation="V"][state="normal"] {
+            image: url("prism-platform:images/Dark/dualoutput/dualoutput_vertical_normal.svg");
+        }
+        ChannelConfigPannel #dualOutputIconLabel[orientation="V"][state="hover"] {
+            image: url("prism-platform:images/Dark/dualoutput/dualoutput_vertical_hover.svg");
+        }
+        ChannelConfigPannel #dualOutputIconLabel[orientation="V"][state="pressed"] {
+            image: url("prism-platform:images/Dark/dualoutput/dualoutput_vertical_pressed.svg");
+        }
+        ChannelConfigPannel #dualOutputIconLabel[orientation="V"][state="disabled"] {
+            image: url("prism-platform:images/Dark/dualoutput/dualoutput_vertical_disabled.svg");
+        }
+    ChannelConfigPannel #ConfigBtn {
+        min-height: 22px;
+        max-height: 22px;
+        max-width: 22px;
+        min-width: 22px;
+        border: none;
+        background-color: transparent;
+        color: transparent;
+        image: url("prism-platform:images/Dark/channel-dashboard/ic_large_more_normal.svg");
+    }
+        ChannelConfigPannel #ConfigBtn:hover {
+            image: url("prism-platform:images/Dark/channel-dashboard/ic_large_more_hover.svg");
+        }
+        ChannelConfigPannel #ConfigBtn:pressed {
+            image: url("prism-platform:images/Dark/channel-dashboard/ic_large_more_click.svg");
+        }
+        ChannelConfigPannel #ConfigBtn:disabled {
+            image: url("prism-platform:images/Dark/channel-dashboard/ic_large_more_disable.svg");
+        }
+ChannelsEmptyStatePanel {
+    image: none;
+    margin: 0px;
+    padding: 0px;
+}
+    ChannelsEmptyStatePanel #TitleLabel {
+        margin: 0px;
+        padding: 12px 0px 0px 0px;
+        min-height: 27px;
+        background-color: transparent;
+        font-size: 20px;
+        font-weight: bold;
+        font-style: normal;
+        text-align: center;
+        border: none;
+    }
+    ChannelsEmptyStatePanel #NoteLabel {
+        margin: 0px;
+        padding: 6px 14px 12px 14px;
+        font-size: 12px;
+        font-weight: normal;
+        font-style: normal;
+        text-align: center;
+        border: none;
+    }
+    ChannelsEmptyStatePanel #GridScrollArea {
+        background-color: transparent;
+        border: none;
+        margin: 0px;
+        padding: 0px 2px 0px 2px;
+    }
+    ChannelsEmptyStatePanel #GridContainer {
+        background-color: transparent;
+        border: none;
+    }
+    ChannelsEmptyStatePanel QToolButton#ChannelTypeButton,
+    ChannelsEmptyStatePanel QToolButton#AddCustomChannelBtn {
+        margin: 0;
+        padding: 15px 0px 7px 0px;
+        image: none;
+        min-height: 76px;
+        max-height: 76px;
+        border-radius: 3px;
+        border: 1px solid transparent;
+        background-color: var(--border_color);
+        font-size: 12px;
+        font-weight: normal;
+        font-style: normal;
+        text-align: center;
+    }
+        ChannelsEmptyStatePanel QToolButton#ChannelTypeButton:hover,
+        ChannelsEmptyStatePanel QToolButton#AddCustomChannelBtn:hover {
+            background-color: var(--button_bg_hover);
+        }
+        ChannelsEmptyStatePanel QToolButton#ChannelTypeButton:pressed,
+        ChannelsEmptyStatePanel QToolButton#AddCustomChannelBtn:pressed {
+            background-color: var(--button_bg_down);
+        }
+    ChannelsEmptyStatePanel QFrame#ChannelTypeButtonStateOverlay {
+        margin: 0px;
+        padding: 0px;
+        border: none;
+        border-radius: 3px;
+        background-color: transparent;
+    }
+        ChannelsEmptyStatePanel QFrame#ChannelTypeButtonStateOverlay[state="hover"],
+        ChannelsEmptyStatePanel QFrame#ChannelTypeButtonStateOverlay[state="pressed"] {
+            background-color: var(--highlight_color);
+        }
+    ChannelsEmptyStatePanel QToolButton#ChannelTypeButton:disabled,
+    ChannelsEmptyStatePanel QToolButton#AddCustomChannelBtn:disabled {
+        border: 1px solid var(--bg_base);
+    }

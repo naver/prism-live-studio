@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ColorSelectRow</class>
+ <widget class="QWidget" name="ColorSelectRow">
+  <layout class="QHBoxLayout" name="hLayout" stretch="1,1">
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <property name="spacing"><number>24</number></property>
+   <item>
+    <widget class="ColorValueLabel" name="colorValue">
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="colorSelectButton">
+     <property name="text"><string>Select color</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ColorValueLabel</class>
+   <extends>QLabel</extends>
+   <header>color-value-label.hpp</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

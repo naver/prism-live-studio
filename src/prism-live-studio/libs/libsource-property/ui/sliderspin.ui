@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SliderSpin</class>
+ <widget class="QWidget" name="SliderSpin">
+  <layout class="QHBoxLayout" name="hLayout" stretch="0,1,0">
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <property name="spacing"><number>20</number></property>
+   <item>
+    <widget class="QLabel" name="sliderLabel"/>
+   </item>
+   <item>
+    <widget class="SPSlider" name="slider">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="SPSpinBox" name="spinBox"/>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>SPSlider</class>
+   <extends>QSlider</extends>
+   <header>sp-slider.hpp</header>
+  </customwidget>
+  <customwidget>
+   <class>SPSpinBox</class>
+   <extends>QSpinBox</extends>
+   <header>sp-spinbox.hpp</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

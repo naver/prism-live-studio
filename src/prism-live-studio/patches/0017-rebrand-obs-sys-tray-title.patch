@@ -1,0 +1,22 @@
+diff --git a/frontend/widgets/OBSBasic_SysTray.cpp b/frontend/widgets/OBSBasic_SysTray.cpp
+index d2a2c3abd18c8dfca3b298a12036f7a6c001c4c2..4e28634db30134ec82b06d268f5db0d58cda6449 100644
+--- a/frontend/widgets/OBSBasic_SysTray.cpp
++++ b/frontend/widgets/OBSBasic_SysTray.cpp
+@@ -30,7 +30,7 @@ void OBSBasic::SystemTrayInit()
+ 	QIcon trayIconFile = QIcon(":/res/images/obs.png");
+ #endif
+ 	trayIcon = new QSystemTrayIcon(QIcon::fromTheme("obs-tray", trayIconFile), this);
+-	trayIcon->setToolTip("OBS Studio");
++	trayIcon->setToolTip("PRISM Live Studio");
+ 
+ 	trayMenu = new QMenu(this);
+ 
+@@ -102,7 +102,7 @@ void OBSBasic::SysTrayNotify(const QString &text, QSystemTrayIcon::MessageIcon n
+ {
+ 	if (trayIcon && trayIcon->isVisible() && QSystemTrayIcon::supportsMessages()) {
+ 		QSystemTrayIcon::MessageIcon icon = QSystemTrayIcon::MessageIcon(n);
+-		trayIcon->showMessage("OBS Studio", text, icon, 10000);
++		trayIcon->showMessage("PRISM Live Studio", text, icon, 10000);
+ 	}
+ }
+ 

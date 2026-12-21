@@ -1,0 +1,22 @@
+diff --git a/frontend/utility/platform-windows.cpp b/frontend/utility/platform-windows.cpp
+index 1cb1ef09db8350bd426b54a3fc0006fbaee0ab93..8bd47ea42db6c635ae1fb05231ec8afbb68589cf 100644
+--- a/frontend/utility/platform-windows.cpp
++++ b/frontend/utility/platform-windows.cpp
+@@ -305,7 +305,7 @@ RunOnceMutex CheckIfAlreadyRunning(bool &already_running)
+ 	string name;
+ 
+ 	if (!portable_mode) {
+-		name = "OBSStudioCore";
++		name = "PRISMLiveStudio";
+ 	} else {
+ 		char path[500];
+ 		char absPath[512];
+@@ -313,7 +313,7 @@ RunOnceMutex CheckIfAlreadyRunning(bool &already_running)
+ 		*absPath = 0;
+ 		GetAppConfigPath(path, sizeof(path), "");
+ 		os_get_abs_path(path, absPath, sizeof(absPath));
+-		name = "OBSStudioPortable";
++		name = "PRISMLiveStudioPortable";
+ 		name += absPath;
+ 	}
+ 

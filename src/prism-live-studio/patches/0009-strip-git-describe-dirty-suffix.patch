@@ -1,0 +1,13 @@
+diff --git a/cmake/common/versionconfig.cmake b/cmake/common/versionconfig.cmake
+index 7a1e753125eeecfc4955692d5258d3ffc3c61b7c..350e2ad1405c4b3751508d9cbffec59868b5a419 100644
+--- a/cmake/common/versionconfig.cmake
++++ b/cmake/common/versionconfig.cmake
+@@ -8,7 +8,7 @@ set(_obs_version_canonical ${_obs_default_version})
+ # Attempt to automatically discover expected OBS version
+ if(NOT DEFINED OBS_VERSION_OVERRIDE AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.git")
+   execute_process(
+-    COMMAND git describe --always --tags --dirty=-modified
++    COMMAND git describe --always --tags --dirty=
+     OUTPUT_VARIABLE _obs_version
+     ERROR_VARIABLE _git_describe_err
+     WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"

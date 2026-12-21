@@ -1,0 +1,46 @@
+QWidget#categoryDetail {
+	min-height: 64px;
+	max-height: 64px;
+	background-color: var(--bg_base);
+	border: none;
+	border-radius: var(--border_radius);
+}
+QWidget#categoryDetail:hover {
+	background-color: var(--list_item_bg_hover);
+}
+QWidget#categoryDetail[pressed="true"] {
+	background-color: var(--list_item_bg_selected);
+}
+QWidget#categoryDetail[pressed="true"]:hover {
+	background-color: var(--list_item_bg_selected);
+}
+QWidget#categoryDetail:disabled {
+	background-color: var(--bg_base);
+}
+QLabel#categoryCover {
+	min-width: 48px;
+	max-width: 48px;
+	min-height: 48px;
+	max-height: 48px;
+	font-size: 14px;
+	font-weight: bold;
+    border: none;
+}
+QLabel#categoryName {
+	font-size: 16px;
+	font-weight: bold;
+	min-width: 0;
+	max-width: 398px;
+    background: transparent;
+}
+QToolButton#categoryRemoveButton {
+	min-width: 16px;
+	max-width: 16px;
+	min-height: 16px;
+	max-height: 16px;
+	padding: 0px;
+	margin: 0px;
+	qproperty-iconSize: 16px 16px;
+    border: none;
+    background: transparent;
+}

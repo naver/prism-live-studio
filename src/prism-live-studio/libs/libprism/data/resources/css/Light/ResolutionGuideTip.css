@@ -1,0 +1,34 @@
+QFrame#CheckInvalidTipFrame {
+    min-height: 40px;
+    background-color: var(--button_bg_down);
+    border: 1px solid var(--button_border);
+    border-radius: 3px;
+    padding: 9px 12px 12px 20px;
+}
+QLabel#CheckInvalidTip {
+    background-color: transparent;
+    font-size: 14px;
+    font-weight: normal;
+    color: var(--text);
+}
+QPushButton#CheckInvalidTipCloseBtn {
+    min-width: 16px;
+    min-height: 16px;
+    max-width: 16px;
+    max-height: 16px;
+    margin: 0px;
+    padding: 0px;
+    image: url("prism-custom-rtmp-platform:images/ResolutionGuide/btn-close-normal-light.svg");
+    background-color: transparent;
+    border-radius: 0px;
+    border: none;
+}
+QPushButton#CheckInvalidTipCloseBtn:hover {
+    image: url("prism-custom-rtmp-platform:images/ResolutionGuide/btn-close-over-light.svg");
+}
+QPushButton#CheckInvalidTipCloseBtn:pressed {
+    image: url("prism-custom-rtmp-platform:images/ResolutionGuide/btn-close-click-light.svg");
+}
+QPushButton#CheckInvalidTipCloseBtn:disabled {
+    image: url("prism-custom-rtmp-platform:images/ResolutionGuide/close-btn-disable-light.svg");
+}

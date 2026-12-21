@@ -1,0 +1,6 @@
+add_core_module(obs-composite-blur PLATFORMS WINDOWS MACOS)
+add_core_module(win-spout2 PLATFORMS WINDOWS)
+add_core_module(prism-spectralizer PLATFORMS WINDOWS MACOS)
+add_core_module(prism-timer-source PLATFORMS WINDOWS)
+add_core_module(prism-bkg-template PLATFORMS WINDOWS MACOS)
+add_core_module(prism-sticker PLATFORMS WINDOWS MACOS)

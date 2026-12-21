@@ -1,0 +1,199 @@
+/* Keep both controls in the reusable color row aligned to the same 40px height. */
+ColorSelectRow #colorValue {
+
+	border: none;
+	border-radius: 3px;
+	margin: 0;
+	padding: 0;
+	height: 40px;
+	min-height: 40px;
+	max-height: 40px;
+	font-size: 14px;
+	font-weight: normal;
+}
+
+ColorSelectRow #colorSelectButton {
+	height: 40px;
+	min-height: 40px;
+	max-height: 40px;
+	padding: 0;
+}
+
+
+
+
+
+
+PLSSourcePropertyDialog QScrollArea {
+    border: none;
+}
+PLSSourcePropertyDialog #defaultsButton,
+PLSSourcePropertyDialog #okButton,
+PLSSourcePropertyDialog #cancelButton {
+
+    font-size: 14px;
+    font-weight: normal;
+    border: none;
+    border-radius: 3px;
+    margin: 0;
+    padding: 0;
+    width: 128px;
+    height: 40px;
+    min-width: 128px;
+    max-width: 128px;
+    min-height: 40px;
+    max-height: 40px;
+}
+
+PLSSourcePropertyDialog #bottomDivider {
+    border: none;
+    background-color: var(--border_color);
+}
+
+PLSSourcePropertyDialog #previewSplitter {
+    border: none;
+}
+PLSSourcePropertyDialog #previewSplitter::handle:vertical {
+    height: 15px;
+}
+
+PLSSourcePropertyDialog #spSourceLabel {
+    font-size: 14px;
+}
+
+#spEmptyStateLabel {
+    font-size: 14px;
+	font-weight: 400;
+}
+
+#btnAddPrismSource {
+	border: none;
+	border-radius: 3px;
+	background-color: var(--primary_lighter);
+	color: var(--border_color);
+	font-weight: 700;
+	font-size: 14px;
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
+#btnAddPrismSource:hover {
+	background-color: var(--primary_light);
+}
+
+#btnAddPrismSource:pressed {
+	background-color: var(--primary);
+}
+
+#btnAddPrismSource:disabled {
+	background-color: var(--button_bg_disabled);
+}
+
+
+
+#bgColorDot,
+#spImageCell {
+    padding: 0;
+    margin: 0;
+}
+
+
+
+
+
+
+
+
+
+
+SPScrollBar:horizontal {
+	border:none;
+}
+
+
+
+
+
+SPTabButton {
+	qproperty-minimumSize: 157px 55px;
+	qproperty-maximumSize: 16777215px 55px;
+	min-height: 55px;
+	max-height: 55px;
+	height: 55px;
+	margin: 0;
+	border: none;
+	border-radius: 0;
+	border-bottom: 2px solid transparent;
+	padding: 0;
+    background: transparent;
+}
+
+SPTabButton:checked {
+    font-weight: bold;
+    border-bottom: 2px solid var(--highlight_color);
+}
+
+SPTabBar {
+	border: none;
+	min-height: 55px;
+	max-height: 55px;
+}
+
+#SPTabBarLine {
+	border: none;
+	background-color: var(--grey2);
+}
+
+
+
+
+SliderSpin #sliderLabel {
+    background: transparent;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+SliderSpin QSlider::handle:horizontal:disabled {
+	background-color: #C0C0C0;
+}
+
+SliderSpin QSpinBox:disabled {
+	background-color: var(--button_bg_disabled);
+	border-color: var(--input_border);
+	color: var(--text_disabled);
+}
+
+SPSpinBox, SPDoubleSpinBox {
+	padding-top: 0px;
+	padding-bottom: 0px;
+}
+
+SPSpinBox::up-button, SPDoubleSpinBox::up-button {
+	subcontrol-origin: padding;
+	subcontrol-position: top right;
+	border-top-right-radius: var(--border_radius_small);
+}
+
+SPSpinBox::down-button, SPDoubleSpinBox::down-button {
+	subcontrol-origin: padding;
+	subcontrol-position: bottom right;
+	height: 16px;
+	border-bottom-right-radius: var(--border_radius_small);
+}
+
+SPSpinBox::up-arrow, SPDoubleSpinBox::up-arrow,
+SPSpinBox::down-arrow, SPDoubleSpinBox::down-arrow {
+	width: 8px;
+	height: 8px;
+}
+
+QSpinBox::up-button:hover:!pressed, QSpinBox::down-button:hover:!pressed,
+QDoubleSpinBox::up-button:hover:!pressed, QDoubleSpinBox::down-button:hover:!pressed {
+	background: none;
+}
+
+SPSpinBox::up-button:pressed, SPDoubleSpinBox::up-button:pressed,
+SPSpinBox::down-button:pressed, SPDoubleSpinBox::down-button:pressed {
+	background-color: var(--button_bg_down);
+}
+

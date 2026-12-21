@@ -1,0 +1,42 @@
+QDialog#PLSProgramInfoDialog {
+    background-color: var(--bg_window);
+    color: var(--text);
+}
+QDialog#PLSProgramInfoDialog QLabel#logoLabel {
+    background-color: transparent;
+    image: url("prism-info:images/Dark/program-info/login-logo.svg");
+}
+
+QDialog#PLSProgramInfoDialog QLabel#versionLabel {
+    color: var(--text_muted);
+    font-size: 12px;
+}
+
+QDialog#PLSProgramInfoDialog QLabel#rightLabel {
+    color: var(--text_muted);
+    font-size: 11px;
+}
+
+QDialog#PLSProgramInfoDialog QPushButton#checkUpdateButton {
+    background-color: var(--primary_lighter);
+    color: var(--black1);
+    border: 1px solid var(--button_border);
+    border-radius: var(--border_radius);
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0px 10px;
+}
+
+QDialog#PLSProgramInfoDialog QPushButton#checkUpdateButton:hover {
+    border-color: var(--button_border_hover);
+}
+
+QDialog#PLSProgramInfoDialog QPushButton#checkUpdateButton:pressed {
+    border-color: var(--button_border);
+}
+
+QDialog#PLSProgramInfoDialog QPushButton#checkUpdateButton:disabled {
+    background-color: var(--button_bg_disabled);
+    color: var(--text_disabled);
+    border-color: var(--button_border);
+}

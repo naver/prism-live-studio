@@ -1,0 +1,11 @@
+QLabel#brandLogoLabel {
+    background-color: transparent;
+}
+
+QLabel#brandLogoLabel[darkTheme="false"] {
+    image: url("prism-main-view:images/System/prism-live-studio-logo.svg");
+}
+
+QLabel#brandLogoLabel[darkTheme="true"] {
+    image: url("prism-main-view:images/Dark/prism-live-studio-logo.svg");
+}

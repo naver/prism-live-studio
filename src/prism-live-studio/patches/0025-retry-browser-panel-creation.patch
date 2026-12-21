@@ -1,0 +1,65 @@
+Delegate synchronous panel creation retries to PRISM extensions.
+Keep upstream hooks small; retry state and Qt result handling live in pls-browser-ext.cpp.
+
+--- a/plugins/obs-browser/panel/browser-panel-internal.hpp
++++ b/plugins/obs-browser/panel/browser-panel-internal.hpp
+@@ -4,6 +4,7 @@
+ #include <QPointer>
+ #include "browser-panel.hpp"
+ #include "cef-headers.hpp"
++#include "pls-browser-ext.h"
+ #include "PLSBrowserPanel.h"
+ 
+ #include <map>
+@@ -37,6 +38,7 @@
+ 	std::map<std::string, std::string> headers;
+ 	CefRefPtr<CefRequestContext> rqc;
+ 	QTimer timer;
++	PLSBrowserInitRetry browserInitRetry{this};
+ #ifndef __APPLE__
+ 	QPointer<QWindow> window;
+ 	QPointer<QWidget> container;
+--- a/plugins/obs-browser/panel/browser-panel.cpp
++++ b/plugins/obs-browser/panel/browser-panel.cpp
+@@ -198,6 +198,7 @@
+ 
+ void QCefWidgetInternal::closeBrowser()
+ {
++	browserInitRetry.cancel();
+ 	if (!cefBrowser) {
+ 		return;
+ 	}
+@@ -325,11 +326,11 @@
+ 	WId handle = window->winId();
+ 	QSize size = this->size();
+ 	size *= devicePixelRatioF();
+-	bool success = QueueCEFTask(
++	bool success = browserInitRetry.queue(
+ 		[this, handle, size]()
+ #else
+ 	WId handle = winId();
+-	bool success = QueueCEFTask(
++	bool success = browserInitRetry.queue(
+ 		[this, handle]()
+ #endif
+ 		{
+@@ -371,7 +372,6 @@
+ 			container->show();
+ 		}
+ 
+-		Resize();
+ #endif
+ 	}
+ }
+@@ -439,9 +439,9 @@
+ {
+ 	QWidget::showEvent(event);
+ 
+-	if (!cefBrowser) {
++	if (!cefBrowser && browserInitRetry.onShow()) {
+ 		obs_browser_initialize();
+-		connect(&timer, &QTimer::timeout, this, &QCefWidgetInternal::Init);
++		connect(&timer, &QTimer::timeout, this, &QCefWidgetInternal::Init, Qt::UniqueConnection);
+ 		timer.start(500);
+ 		Init();
+ 	}

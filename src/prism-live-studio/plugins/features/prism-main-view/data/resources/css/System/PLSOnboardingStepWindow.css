@@ -1,0 +1,82 @@
+QFrame#PLSOnboardingStepWindow {
+    min-width: 509px;
+    max-width: 509px;
+    min-height: 294px;
+    max-height: 294px;
+    background-color: transparent;
+    border: 0;
+}
+
+QFrame#cardFrame {
+    min-width: 460px;
+    max-width: 460px;
+    min-height: 254px;
+    max-height: 254px;
+    background-color: palette(window);
+    border: 1px solid palette(window-text);
+    border-radius: 16px;
+}
+
+QLabel#versionLabel,
+QLabel#titleLabel,
+QLabel#descriptionLabel {
+    color: palette(window-text);
+}
+
+QLabel#versionLabel {
+    font-size: 12px;
+}
+
+QLabel#titleLabel {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QLabel#descriptionLabel {
+    font-size: 14px;
+}
+
+QPushButton#backButton,
+QPushButton#nextButton,
+QPushButton#getStartedButton {
+    min-width: 66px;
+    border: 1px solid palette(button-text);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+QPushButton#backButton {
+    background-color: palette(button);
+    color: palette(button-text);
+}
+
+QPushButton#backButton:hover {
+    background-color: palette(highlight);
+    color: palette(highlighted-text);
+}
+
+QPushButton#nextButton,
+QPushButton#getStartedButton {
+    background-color: palette(highlight);
+    color: palette(highlighted-text);
+    font-weight: bold;
+}
+
+QFrame#progressSegment1,
+QFrame#progressSegment2,
+QFrame#progressSegment3 {
+    min-width: 48px;
+    max-width: 48px;
+    min-height: 4px;
+    max-height: 4px;
+    background-color: palette(window);
+    border: 1px solid palette(window-text);
+    border-radius: 2px;
+}
+
+QFrame#progressSegment1[active="true"],
+QFrame#progressSegment2[active="true"],
+QFrame#progressSegment3[active="true"] {
+    background-color: palette(highlight);
+    border: 1px solid palette(highlight);
+}

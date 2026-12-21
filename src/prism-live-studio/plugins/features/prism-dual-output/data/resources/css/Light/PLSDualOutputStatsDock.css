@@ -1,0 +1,17 @@
+#dualOutputStatsContent QLabel[class="text-success"],
+#dualOutputStatsContent QLabel[class="text-warning"],
+#dualOutputStatsContent QLabel[class="text-danger"] {
+    font-weight: bold;
+}
+
+#dualOutputStatsContent #dualOutputStatsOutputTable QLabel {
+    font-weight: bold;
+}
+
+#dualOutputStatsContent #dualOutputStatsOutputTable QLabel#dualOutputStatsOutputName,
+#dualOutputStatsContent #dualOutputStatsOutputTable QLabel#dualOutputStatsOutputStatus,
+#dualOutputStatsContent #dualOutputStatsOutputTable QLabel#dualOutputStatsOutputDropped,
+#dualOutputStatsContent #dualOutputStatsOutputTable QLabel#dualOutputStatsOutputData,
+#dualOutputStatsContent #dualOutputStatsOutputTable QLabel#dualOutputStatsOutputBitrate {
+    font-weight: normal;
+}

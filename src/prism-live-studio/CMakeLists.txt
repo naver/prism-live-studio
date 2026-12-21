@@ -1,105 +1,158 @@
-list(APPEND CMAKE_MODULE_PATH "$ENV{PRISM_SRC_DIR}/cmake")
-list(APPEND CMAKE_MODULE_PATH "$ENV{PRISM_SRC_DIR}/cmake/Modules")
+message(STATUS "prism-live-studio configure.")
 
-include(OBSLibs)
-
-# if(OS_MACOS)
-# list(APPEND CMAKE_MODULE_PATH "$ENV{PRISM_SRC_DIR}/cmake/macOS")
-# include(PrismDefaults_macOS)
-# endif()
-
-
-add_definitions(-DHAVE_OBSCONFIG_H -DHAVE_PLSCONFIG_H -DUNICODE -D_UNICODE)
-
-configure_file("$ENV{PRISM_SRC_DIR}/cmake/prism-version.h.in" "${CMAKE_CURRENT_BINARY_DIR}/prism-version.h")
-include_directories(SYSTEM "${CMAKE_CURRENT_BINARY_DIR}")
-
-set(OBS_ENV_PROJECT_DIR $ENV{PROJECT_DIR})
-set(OBS_ENV_VIRTUALCAM_GUID $ENV{VIRTUALCAM_GUID})
-set(OBS_ENV_ALL_DEPS $ENV{ALL_DEPS})
-set(OBS_ENV_GENERATOR $ENV{GENERATOR})
-set(OBS_ENV_COMPILER $ENV{COMPILER})
-set(OBS_ENV_ARCH $ENV{ARCH})
-set(OBS_ENV_SUFFIX $ENV{SUFFIX})
-set(OBS_ENV_VERSION $ENV{VERSION})
-set(OBS_ENV_BUILD_TYPE $ENV{BUILD_TYPE})
-set(OBS_ENV_PRISM_VERSION_H_DIR ${CMAKE_CURRENT_BINARY_DIR})
-set(OBS_ENV_OSX_DEPLOYMENT_TARGET ${CMAKE_OSX_DEPLOYMENT_TARGET})
-set(OBS_ENV_SWIG_DIR ${SWIG_DIR})
-set(OBS_ENV_OBS_SRC_DIR $ENV{OBS_SRC_DIR})
-set(OBS_ENV_OBS_BUILD_DIR $ENV{OBS_BUILD_DIR})
-set(OBS_ENV_PRISM_SRC_DIR $ENV{PRISM_SRC_DIR})
-set(OBS_ENV_PRISM_BUILD_DIR $ENV{PRISM_BUILD_DIR})
-set(OBS_ENV_PRISM_VERSION_MAJOR ${PRISM_VERSION_MAJOR})
-set(OBS_ENV_PRISM_VERSION_MINOR ${PRISM_VERSION_MINOR})
-set(OBS_ENV_PRISM_VERSION_PATCH ${PRISM_VERSION_PATCH})
-set(OBS_ENV_PRISM_VERSION_TWEAK ${PRISM_VERSION_TWEAK})
-set(OBS_ENV_PRISM_COMMENTS ${PRISM_COMMENTS})
-set(OBS_ENV_PERFORMANCE_STATS ${PERFORMANCE_STATS})
-set(OBS_ENV_UI_ACTION_STATS ${UI_ACTION_STATS})
-
-if(OS_WINDOWS)
-
-	file(GENERATE
-		 OUTPUT "${CMAKE_BINARY_DIR}/ALL_BUILD.vcxproj.user"
-	     INPUT "$ENV{PRISM_SRC_DIR}/cmake/bundle/windows/ALL_BUILD.vcxproj.user.in")
-
-	configure_file("$ENV{PRISM_SRC_DIR}/cmake/obs-env.cmd.in" "${CMAKE_CURRENT_BINARY_DIR}/obs-env.cmd")
-	execute_process(COMMAND $ENV{ComSpec} /c $ENV{PRISM_SRC_DIR}/cmake/obs-configure ${CMAKE_CURRENT_BINARY_DIR}/obs-env.cmd)
-
-elseif(OS_MACOS)
-
-	configure_file("$ENV{PRISM_SRC_DIR}/cmake/macOS/obs-env.sh.in" "${CMAKE_CURRENT_BINARY_DIR}/obs-env.sh" @ONLY)
-	# generator obs xcode project
-	execute_process(COMMAND sh obs_configure.sh ${CMAKE_CURRENT_BINARY_DIR}/obs-env.sh WORKING_DIRECTORY $ENV{PRISM_SRC_DIR}/cmake/macOS)
-
+if(NOT ENABLE_CORE_MODULES)
+  message(FATAL_ERROR "PRISM requires ENABLE_CORE_MODULES=ON")
 endif()
 
-add_executable(obs-build cmake/build.cpp)
-set_target_properties(obs-build PROPERTIES FOLDER "prism/obs")
+set(OBS_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../obs-studio")
+set(PRISM_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(EXE_RC_PATH "${PRISM_SRC_DIR}/cmake/bundle/windows/prism-exe.rc.in")
+set(LIB_RC_PATH "${PRISM_SRC_DIR}/cmake/bundle/windows/prism-module.rc.in")
 
-if(OS_WINDOWS)
-add_custom_command(TARGET obs-build
-	PRE_BUILD
-	COMMAND $ENV{ComSpec} /c
-		"$ENV{PRISM_SRC_DIR}/cmake/obs-build"
-		"${CMAKE_CURRENT_BINARY_DIR}/obs-env.cmd"
-		"$<CONFIGURATION>")
-elseif(OS_MACOS)
+set(version_file "${PRISM_SRC_DIR}/../../build/windows/version.txt")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${version_file}")
+file(READ "${version_file}" PRISM_VERSION)
+string(STRIP "${PRISM_VERSION}" PRISM_VERSION)
+if(NOT PRISM_VERSION MATCHES "^[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+$")
+  message(FATAL_ERROR "Expected a four-part version in build/windows/version.txt")
+endif()
+string(REPLACE "." ";" _VERSION_PARTS "${PRISM_VERSION}")
+string(REPLACE "." "," windows_version_tuple "${PRISM_VERSION}")
+set(PRISM_WINDOWS_VERSION_TUPLE "${windows_version_tuple}" PARENT_SCOPE)
+set(PRISM_WINDOWS_VERSION "${PRISM_VERSION}" PARENT_SCOPE)
+message(STATUS "prism version: ${PRISM_VERSION}")
+list(GET _VERSION_PARTS 0 PRISM_VERSION_MAJOR)
+list(GET _VERSION_PARTS 1 PRISM_VERSION_MINOR)
+list(GET _VERSION_PARTS 2 PRISM_VERSION_PATCH)
+list(GET _VERSION_PARTS 3 PRISM_VERSION_TWEAK)
 
-add_custom_command(TARGET obs-build
-	PRE_BUILD
-	COMMAND sh
-		"$ENV{PRISM_SRC_DIR}/cmake/macOS/obs-build.sh"
-		"${CMAKE_CURRENT_BINARY_DIR}/obs-env.sh"
-		"$ENV{BUILD_TYPE}" WORKING_DIRECTORY $ENV{PRISM_SRC_DIR}/cmake/macOS)
+configure_file("${PRISM_SRC_DIR}/cmake/prism-version.h.in" "${CMAKE_CURRENT_BINARY_DIR}/config/prism-version.h")
+include_directories(SYSTEM "${CMAKE_CURRENT_BINARY_DIR}/config")
+include_directories("injections/libobs")
+
+if (PERFORMANCE_STATS)
+	message(STATUS "PERFORMANCE STATS ON.")
+	add_definitions(-DPLS_PERFORMANCE_STATS)
 endif()
 
-if(OS_WINDOWS)
-add_dependencies(obs-build libutils-api liblog libhttp-client libipc libtask libui libdump-analyzer)
+if(TARGET obs-browser)
+	target_compile_definitions(obs-browser PRIVATE PLS_PRISM_VERSION=\"${PRISM_VERSION_MAJOR}.${PRISM_VERSION_MINOR}.${PRISM_VERSION_PATCH}\")
 endif()
 
-add_executable(obs-copy cmake/build.cpp)
-set_target_properties(obs-copy PROPERTIES FOLDER "prism/obs")
-if(OS_WINDOWS)
-add_custom_command(TARGET obs-copy
-	POST_BUILD
-	COMMAND "${CMAKE_COMMAND}"
-		"-DCONFIG=$<CONFIGURATION>"
-		"-DOBS_SRC_DIR=$ENV{OBS_SRC_DIR}"
-		"-DOBS_BUILD_DIR=$ENV{OBS_BUILD_DIR}"
-		"-DPRISM_SRC_DIR=$ENV{PRISM_SRC_DIR}"
-		"-DPRISM_BUILD_DIR=$ENV{PRISM_BUILD_DIR}"
-		"-DDEV_OUTPUT_DIR=$ENV{DEV_OUTPUT_DIR}"
-		"-DARCH=$ENV{ARCH}"
-		-P "$ENV{PRISM_SRC_DIR}/cmake/copy_obs_bins.cmake"
-	VERBATIM)
+foreach(path IN LISTS CMAKE_PREFIX_PATH)
+    if(EXISTS "${path}/share/obs-deps/VERSION")
+		if(EXISTS "${path}/lib/cmake/Qt6/Qt6Config.cmake")
+			set(QTDIR ${path})
+		endif()
+	endif()
+endforeach()
 
-	if(NOT DEFINED ENV{DEFINE_IGNORE_OBS_BUILD})
-        add_dependencies(obs-copy obs-build)
-    endif()
+function(copy_qt_plugin target plugin)
+	foreach(name IN LISTS ARGN)
+		install(FILES "${QTDIR}/plugins/${plugin}/${name}$<$<CONFIG:Debug>:d>.dll"
+			DESTINATION "${OBS_EXECUTABLE_DESTINATION}/${plugin}" COMPONENT Runtime)
+		add_custom_command(
+			TARGET ${target}
+			POST_BUILD
+			COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_OUTPUT_DIR}/$<CONFIG>/${OBS_EXECUTABLE_DESTINATION}/${plugin}"
+			COMMAND "${CMAKE_COMMAND}"
+				"-DCONFIG=$<CONFIG>"
+				"-DQT_PLUGIN_DIR=${QTDIR}/plugins/${plugin}"
+				"-DNAME=${name}"
+				"-DDEST_DIR=${OBS_OUTPUT_DIR}/$<CONFIG>/${OBS_EXECUTABLE_DESTINATION}/${plugin}"
+				-P "${PRISM_SRC_DIR}/cmake/copy_qt_plugin.cmake"
+			VERBATIM)
+	endforeach()
+endfunction()
+
+function(copy_to_obs_bin target)
+	get_target_property(target_type ${target} TYPE)
+	if(target_type STREQUAL "SHARED_LIBRARY")
+		install(TARGETS ${target} RUNTIME DESTINATION "${OBS_EXECUTABLE_DESTINATION}" COMPONENT Runtime)
+	endif()
+	add_custom_command(
+		TARGET ${target}
+		POST_BUILD
+		COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_OUTPUT_DIR}/$<CONFIG>/${OBS_EXECUTABLE_DESTINATION}"
+		COMMAND
+        	"${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:${target}>"
+        	"${OBS_OUTPUT_DIR}/$<CONFIG>/${OBS_EXECUTABLE_DESTINATION}/"
+		COMMAND
+        	"${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_PDB_FILE:${target}>"
+        	"${OBS_OUTPUT_DIR}/$<CONFIG>/${OBS_EXECUTABLE_DESTINATION}/"
+		VERBATIM)
+endfunction()
+
+function(copy_exe_data_to_obs_data target obs_dir)
+	foreach(name IN LISTS ARGN)
+		set(path "${CMAKE_CURRENT_SOURCE_DIR}/${name}")
+		if (IS_DIRECTORY "${path}")
+			add_custom_command(
+				TARGET ${target}
+				POST_BUILD
+				COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_OUTPUT_DIR}/$<CONFIG>/data/${obs_dir}"
+				COMMAND "${CMAKE_COMMAND}" -E copy_directory_if_different "${CMAKE_CURRENT_SOURCE_DIR}/${name}" "${OBS_OUTPUT_DIR}/$<CONFIG>/data/${obs_dir}"
+				VERBATIM)
+		else()
+			add_custom_command(
+				TARGET ${target}
+				POST_BUILD
+				COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_OUTPUT_DIR}/$<CONFIG>/data/${obs_dir}"
+				COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/${name}" "${OBS_OUTPUT_DIR}/$<CONFIG>/data/${obs_dir}"
+				VERBATIM)
+		endif()
+	endforeach()
+endfunction()
+
+function(copy_exe_to_obs_plugins target)
+	add_custom_command(
+		TARGET ${target}
+		POST_BUILD
+		COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_OUTPUT_DIR}/$<CONFIG>/${OBS_PLUGIN_DESTINATION}"
+		COMMAND
+        	"${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:${target}>"
+        	"${OBS_OUTPUT_DIR}/$<CONFIG>/${OBS_PLUGIN_DESTINATION}/"
+		COMMAND
+        	"${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_PDB_FILE:${target}>"
+        	"${OBS_OUTPUT_DIR}/$<CONFIG>/${OBS_PLUGIN_DESTINATION}/"
+		VERBATIM)
+endfunction()
+
+function(copy_data_to_prism_studio target folder)
+	foreach(name IN LISTS ARGN)
+		set(path "${CMAKE_CURRENT_SOURCE_DIR}/${name}")
+		if (IS_DIRECTORY "${path}")
+			install(DIRECTORY "${path}/" DESTINATION "data/prism-studio/${folder}" COMPONENT Runtime)
+			add_custom_command(
+				TARGET ${target}
+				POST_BUILD
+				COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_OUTPUT_DIR}/$<CONFIG>/data/prism-studio/${folder}"
+				COMMAND "${CMAKE_COMMAND}" -E copy_directory_if_different "${CMAKE_CURRENT_SOURCE_DIR}/${name}" "${OBS_OUTPUT_DIR}/$<CONFIG>/data/prism-studio/${folder}"
+				VERBATIM)
+		else()
+			install(FILES "${path}" DESTINATION "data/prism-studio/${folder}" COMPONENT Runtime)
+			add_custom_command(
+				TARGET ${target}
+				POST_BUILD
+				COMMAND "${CMAKE_COMMAND}" -E make_directory "${OBS_OUTPUT_DIR}/$<CONFIG>/data/prism-studio/${folder}"
+				COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/${name}" "${OBS_OUTPUT_DIR}/$<CONFIG>/data/prism-studio/${folder}"
+				VERBATIM)
+		endif()
+	endforeach()
+endfunction()
+
+if(OS_WINDOWS AND DEFINED ENV{DEBUG_VS_RELEASE})
+	add_compile_options("$<$<CONFIG:RelWithDebInfo>:/Od>")
 endif()
 
-add_subdirectory(common)
-add_subdirectory(daemon)
-add_subdirectory(PRISMLiveStudio)
+add_subdirectory(libs)
+add_subdirectory(apps)
+add_subdirectory(plugins)
+
+if(OS_WINDOWS AND TARGET prism-info)
+  add_subdirectory(cmake/windows/notices)
+endif()
+
+# Persist the Qt package selected by this configuration for installer fallback.
+get_filename_component(PRISM_QT_ROOT "${Qt6_DIR}/../../.." ABSOLUTE)
+file(WRITE "${CMAKE_BINARY_DIR}/prism-qt-root.txt" "${PRISM_QT_ROOT}\n")

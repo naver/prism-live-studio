@@ -1,0 +1,28 @@
+QDialog#PLSOpenSourceView {
+}
+
+QDialog#PLSOpenSourceView QFrame#contentFrame,
+QDialog#PLSOpenSourceView QFrame#bottomFrame {
+    border: none;
+}
+
+QDialog#PLSOpenSourceView QFrame#lineView {
+    border: none;
+}
+
+QDialog#PLSOpenSourceView QPushButton#closeButton {
+    padding: 0px;
+    margin: 0px;
+    font-size: 14px;
+    font-weight: normal;
+
+
+    border-radius: 3px;
+    border: none;
+}
+
+QDialog#PLSOpenSourceView QPushButton#closeButton:hover {
+}
+
+QDialog#PLSOpenSourceView QPushButton#closeButton:pressed {
+}

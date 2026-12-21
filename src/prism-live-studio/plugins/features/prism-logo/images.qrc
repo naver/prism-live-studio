@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="/resources">
+    <file>images/PRISMLiveStudio.ico</file>
+    <file>images/PrismActive.ico</file>
+    <file>images/PrismPaused.ico</file>
+  </qresource>
+</RCC>

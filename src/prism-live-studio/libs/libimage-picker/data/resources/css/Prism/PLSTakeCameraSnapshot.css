@@ -1,0 +1,93 @@
+QDialog#PLSTakeCameraSnapshot {
+}
+
+#PLSTakeCameraSnapshot #descriptionLabel {    background-color: transparent;
+	font-size: 14px;
+	font-weight: bold;
+
+}
+#PLSTakeCameraSnapshot #preview {
+	min-height: 255px;
+	max-height: 255px;
+}
+#PLSTakeCameraSnapshot #cameraList {
+	border: none;
+	margin: 0;
+	padding: 0 0 0 12px;
+	height: 40px;
+	min-height: 40px;
+	max-height: 40px;
+}
+#PLSTakeCameraSnapshot #cameraList QAbstractItemView::item {
+	height: 40px;
+}
+#PLSTakeCameraSnapshot #cameraUninitMask {
+}
+#PLSTakeCameraSnapshot #cameraUninitMask #cameraUninitMaskIcon {    background-color: transparent;
+	image: url("libimage-picker:images/camera/ic-cover-camera-large.svg");
+	min-width: 73px;
+	max-width: 73px;
+	min-height: 64px;
+	max-height: 64px;
+}
+	#PLSTakeCameraSnapshot #cameraUninitMask #cameraUninitMaskText {    background-color: transparent;
+		font-size:  14px;
+		font-weight: normal;
+
+		padding-left:  30px;
+		padding-right:  30px;
+	}
+#PLSTakeCameraSnapshot #cameraSettingButton {
+	min-width: 80px;
+	max-width: 80px;
+	min-height: 40px;
+	max-height: 40px;
+	border: none;
+	outline: none;
+	margin: 0;
+	padding: 0;
+}
+#PLSTakeCameraSnapshot #cameraSettingButton #cameraSettingButtonIcon {    background-color: transparent;
+	image: url("libimage-picker:images/camera/ic-setting-s-normal.svg");
+	min-width: 22px;
+	max-width: 22px;
+	min-height: 22px;
+	max-height: 22px;
+	margin: 0;
+	padding: 0;
+}
+#PLSTakeCameraSnapshot #okButton, #PLSTakeCameraSnapshot #cancelButton {
+	min-width: 128px;
+	max-width: 128px;
+	min-height: 40px;
+	max-height: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 3px;
+	font-size: 14px;
+	font-weight: normal;
+	font-style: normal;
+}
+#PLSTakeCameraSnapshot #okButton {
+
+}
+#PLSTakeCameraSnapshot #okButton:disabled {
+
+}
+
+#PLSTakeCameraSnapshot #PLSTakeCameraSnapshotTakeTimerMask QLabel#maskLabel {    background-color: transparent;
+
+	font-size: 95px;
+	font-weight: bold;
+}
+#PLSTakeCameraSnapshot #lineWidget {
+	min-height: 1px;
+	max-height: 1px;
+	border: none;
+	border-top: 1px solid var(--grey5);
+}
+
+PLSTakeCameraSnapshot #loadingBG {
+}

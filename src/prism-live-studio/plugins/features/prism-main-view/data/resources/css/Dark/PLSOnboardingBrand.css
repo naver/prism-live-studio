@@ -1,0 +1,4 @@
+QLabel#brandLogoLabel {
+    background-color: transparent;
+    image: url("prism-main-view:images/Dark/prism-live-studio-logo.svg");
+}

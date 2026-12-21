@@ -1,0 +1,152 @@
+PLSResolutionGuidePage {
+    width: 720px;
+    min-width: 720px;
+    min-height: 488px;
+    max-width: 720px;
+    max-height: 2250px;
+    margin: 0px 0px 0px 0px;
+    background-color: var(--bg_window);
+    border: none;
+}
+    PLSResolutionGuidePage #ContentFrame {
+        padding: 0px 30px;
+        border: none;
+    }
+        PLSResolutionGuidePage #ContentScrollArea QScrollBar::handle:vertical {
+            min-width: 6px;
+            max-width: 6px;
+            border-radius: 3px;
+        }
+    PLSResolutionGuidePage #ContentFrame, PLSResolutionGuidePage #ContentScrollArea, PLSResolutionGuidePage #scrollAreaWidgetContents {    background-color: transparent;
+    }
+    PLSResolutionGuidePage #MainTitleLabel {
+        padding: 0px;
+        color: var(--primary_lighter);
+        font-size: 20px;
+        font-weight: bold;
+        font-style: normal;
+        min-height: 30px;
+        border: none;
+    }
+    PLSResolutionGuidePage #SubtitleLabel {
+        margin: 0px;
+        padding: 0px;
+        font-weight: normal;
+        font-style: normal;
+        min-height: 18px;
+        border: none;
+    }
+    PLSResolutionGuidePage #HeaderFrame {
+        min-height: 40px;
+        margin-top: 6px;
+        border-radius: 3px;
+        background-color: var(--bg_base);
+        border: none;
+    }
+        PLSResolutionGuidePage #HeaderFrame QLabel {
+            margin: 0px;
+            padding: 0px;
+    background-color: transparent;
+            font-size: 14px;
+            font-weight: bold;
+            font-style: normal;
+        }
+    PLSResolutionGuidePage PLSResolutionGuideItem {
+        min-width: 660px;
+        max-width: 660px;
+        min-height: 79px;
+        margin: 0px 0px 0px 0px;
+        padding: 0px;
+        background-color: var(--bg_base);
+        border: none;
+        border-radius: 3px;
+    }
+    PLSResolutionGuidePage PLSResolutionGuideItem PLSOutputSettingGuideIcon {
+        margin: 0px 0px 0px 0px;
+        padding: 0px;
+    background-color: transparent;
+    color: transparent;
+    }
+    PLSResolutionGuidePage PLSResolutionGuideItem #ResolutionLabel {
+        min-height: 18px;
+        margin: 0px;
+        padding: 0px;
+    background-color: transparent;
+        font-weight: normal;
+        font-style: normal;
+    }
+    PLSResolutionGuidePage #OtherInforFrame {
+        min-height: 34px;
+        border: 1px solid var(--button_border_hover);
+        border-radius: 6px;
+        background-color: var(--input_bg);
+    }
+    PLSResolutionGuidePage #BottomFrame {
+    border-top: 1px solid var(--border_color);
+    }
+PLSResolutionGuidePage QPushButton#CloseBtn {
+        min-width: 142px;
+        max-width: 142px;
+        min-height: 38px;
+        max-height: 38px;
+        margin: 0px;
+        padding: 0px;
+        border: 1px solid var(--button_border);
+        border-radius: 3px;
+        outline: none;
+        background: var(--button_bg);
+        font-weight: normal;
+        font-style: normal;
+    }
+        PLSResolutionGuidePage QPushButton#CloseBtn:focus,
+        PLSResolutionGuidePage QPushButton#CloseBtn:default {
+            border: 1px solid var(--button_border);
+            outline: none;
+        }
+        PLSResolutionGuidePage QPushButton#CloseBtn:hover {
+            border: 1px solid var(--button_border_hover);
+            background: var(--button_bg_hover);
+            background-color: var(--button_bg_hover);
+        }
+        PLSResolutionGuidePage QPushButton#CloseBtn:pressed {
+            border: 1px solid var(--button_border);
+            background: var(--button_bg_down);
+            background-color: var(--button_bg_down);
+        }
+        PLSResolutionGuidePage QPushButton#CloseBtn:disabled {
+            border: 1px solid var(--button_border);
+            background: var(--button_bg_disabled);
+            background-color: var(--button_bg_disabled);
+        }
+
+PLSResolutionGuidePage #MultistreamingNoticeIcon {
+    width: 16px;
+    min-width: 16px;
+    max-width: 16px;
+    height: 16px;
+    min-height: 16px;
+    max-height: 16px;
+}
+PLSResolutionGuidePage #MultistreamingNoticeLabel {
+    font-weight: normal;
+}
+PLSResolutionGuidePage #HeaderFrame #PlatformHeaderLabel {
+    width: 160px;
+    min-width: 160px;
+    max-width: 160px;
+}
+PLSResolutionGuidePage #PlatformFrame {
+    width: 158px;
+    min-width: 158px;
+    max-width: 158px;
+}
+PLSResolutionGuidePage PLSResolutionGuideItem #PlatformNameLabel {
+    max-width: 114px;
+    font-size: 14px;
+    font-weight: bold;
+}
+PLSResolutionGuidePage #TransmissionGuideLabel {
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--text);
+}

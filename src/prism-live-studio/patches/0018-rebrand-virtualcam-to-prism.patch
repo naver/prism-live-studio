@@ -1,0 +1,83 @@
+diff --git a/CMakePresets.json b/CMakePresets.json
+index 4fa77e132e3a205fc25fbb15def78188c9d5a43c..655d42bfe1f19c93a82b942dcf4795770325f173 100644
+--- a/CMakePresets.json
++++ b/CMakePresets.json
+@@ -169,7 +169,7 @@
+       "generator": "Visual Studio 18 2026",
+       "cacheVariables": {
+         "GPU_PRIORITY_VAL": {"type": "STRING", "value": "$penv{GPU_PRIORITY_VAL}"},
+-        "VIRTUALCAM_GUID": {"type": "STRING", "value": "A3FCE0F5-3493-419F-958A-ABA1250EC20B"},
++        "VIRTUALCAM_GUID": {"type": "STRING", "value": "A49F51EE-8841-4425-BEC0-85D0C470BBDE"},
+         "ENABLE_BROWSER": true
+       }
+     },
+@@ -198,7 +198,7 @@
+       "generator": "Visual Studio 18 2026",
+       "cacheVariables": {
+         "GPU_PRIORITY_VAL": {"type": "STRING", "value": "$penv{GPU_PRIORITY_VAL}"},
+-        "VIRTUALCAM_GUID": {"type": "STRING", "value": "A3FCE0F5-3493-419F-958A-ABA1250EC20B"},
++        "VIRTUALCAM_GUID": {"type": "STRING", "value": "A49F51EE-8841-4425-BEC0-85D0C470BBDE"},
+         "ENABLE_AJA": false,
+         "ENABLE_BROWSER": true,
+         "ENABLE_SCRIPTING": false,
+diff --git a/plugins/win-dshow/virtualcam-module/virtualcam-filter.cpp b/plugins/win-dshow/virtualcam-module/virtualcam-filter.cpp
+index a37c2ef24d87948e4516fb777ffd758761da2e55..529678d672f612b3dce787319ef4327ebf085fe4 100644
+--- a/plugins/win-dshow/virtualcam-module/virtualcam-filter.cpp
++++ b/plugins/win-dshow/virtualcam-module/virtualcam-filter.cpp
+@@ -58,7 +58,7 @@ VCamFilter::VCamFilter() : OutputFilter()
+ 	} else {
+ 		wchar_t res_file[MAX_PATH];
+ 		SHGetFolderPathW(nullptr, CSIDL_APPDATA, nullptr, SHGFP_TYPE_CURRENT, res_file);
+-		StringCbCat(res_file, sizeof(res_file), L"\\obs-virtualcam.txt");
++		StringCbCat(res_file, sizeof(res_file), L"\\obs-virtualcam-prism.txt");
+ 
+ 		HANDLE file = CreateFileW(res_file, GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+ 		if (file != INVALID_HANDLE_VALUE) {
+diff --git a/plugins/win-dshow/virtualcam-module/virtualcam-module.cpp b/plugins/win-dshow/virtualcam-module/virtualcam-module.cpp
+index 23e0ee4240b7a4ca9f6361be1be29de8ccff7ab0..400b06407e865bd130b6a025eb1635e2dc784c3d 100644
+--- a/plugins/win-dshow/virtualcam-module/virtualcam-module.cpp
++++ b/plugins/win-dshow/virtualcam-module/virtualcam-module.cpp
+@@ -159,7 +159,7 @@ static bool RegServers(bool reg)
+ 	}
+ 
+ 	if (reg) {
+-		return RegServer(CLSID_OBS_VirtualVideo, L"OBS Virtual Camera", file);
++		return RegServer(CLSID_OBS_VirtualVideo, L"PRISM Live Studio Virtual Camera", file);
+ 	} else {
+ 		return UnregServer(CLSID_OBS_VirtualVideo);
+ 	}
+@@ -183,7 +183,7 @@ static bool RegFilters(bool reg)
+ 		rf2.cPins = 1;
+ 		rf2.rgPins = &AMSPinVideo;
+ 
+-		hr = fm->RegisterFilter(CLSID_OBS_VirtualVideo, L"OBS Virtual Camera", &moniker,
++		hr = fm->RegisterFilter(CLSID_OBS_VirtualVideo, L"PRISM Live Studio Virtual Camera", &moniker,
+ 					&CLSID_VideoInputDeviceCategory, nullptr, &rf2);
+ 		if (FAILED(hr)) {
+ 			return false;
+diff --git a/plugins/win-dshow/virtualcam.c b/plugins/win-dshow/virtualcam.c
+index 0fbf04bf0921e112e4ddbfd4db88fbf2fcfe32cb..50d48f972001293ade3889f9c632232095a250d3 100644
+--- a/plugins/win-dshow/virtualcam.c
++++ b/plugins/win-dshow/virtualcam.c
+@@ -46,7 +46,7 @@ static bool virtualcam_start(void *data)
+ 	char res[64];
+ 	snprintf(res, sizeof(res), "%dx%dx%lld", (int)width, (int)height, (long long)interval);
+ 
+-	char *res_file = os_get_config_path_ptr("obs-virtualcam.txt");
++	char *res_file = os_get_config_path_ptr("obs-virtualcam-prism.txt");
+ 	os_quick_write_utf8_file_safe(res_file, res, strlen(res), false, "tmp", NULL);
+ 	bfree(res_file);
+ 
+diff --git a/shared/obs-shared-memory-queue/shared-memory-queue.c b/shared/obs-shared-memory-queue/shared-memory-queue.c
+index 2a6b6cbe7155ecdd7790e3ffc16e87ec2806e21b..a6d95a20124d9ef582c64fedeff5b7fc5edd035b 100644
+--- a/shared/obs-shared-memory-queue/shared-memory-queue.c
++++ b/shared/obs-shared-memory-queue/shared-memory-queue.c
+@@ -2,7 +2,7 @@
+ #include "shared-memory-queue.h"
+ #include "tiny-nv12-scale.h"
+ 
+-#define VIDEO_NAME L"OBSVirtualCamVideo"
++#define VIDEO_NAME L"OBSVirtualCamVideo-prism"
+ 
+ enum queue_type {
+ 	SHARED_QUEUE_TYPE_VIDEO,

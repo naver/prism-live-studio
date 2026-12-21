@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PRISM Live Studio — third-party notices</title>
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 55rem; margin: 2rem auto; padding: 0 1rem; }
+  summary { cursor: pointer; padding: .3rem 0; font-weight: 600; }
+  li { margin-bottom: .25rem; }
+</style>
+<h1>Third-party notices</h1>
+<p>Open a component to read its local license texts, credits or build manifests.</p>
+@sections@
+<h2>Sources for the Windows 6.0.3.129 build</h2>
+<ul>
+  <li>The <a href="https://github.com/obsproject/obs-studio/tree/72e86655715d9a25d69ce446aa4dd44ba58e10d2">OBS source revision</a>
+      contains the sources and submodule revisions for the frontend, platform libraries and OBS plugins.
+      The Windows frontend uses json11 and BLAKE2. libobs uses libcaption and pthreads-win32.
+      The DirectShow components compile libdshowcapture and its Corsair capture-device-support sources.</li>
+  <li>obs-outputs links <a href="https://github.com/Mbed-TLS/mbedtls/tree/c765c831e5c2a0971410692f92f7a81d6ec65ec2">Mbed TLS 3.6.4</a>.
+      The source includes the Apache 2.0 and GPL 2.0-or-later terms and third-party notices.
+      The <a href="https://github.com/obsproject/obs-deps/blob/2026-10-23/deps.ffmpeg/60-mbedtls.ps1">OBS build recipe</a> records the Windows patch.</li>
+  <li>prism-spectralizer statically links <a href="https://www.fftw.org/fftw-3.3.10.tar.gz">FFTW 3.3.10</a> under GPL 2.0 or later.</li>
+  <li>obs-browser uses CEF. The bundled CEF README identifies the CEF and Chromium revisions.
+      CREDITS.html contains the Chromium and third-party licensing information.</li>
+  <li>Qt libraries and plugins are supplied as DLLs. The bundled SPDX documents list per-file license expressions and dependencies.
+      The <a href="https://github.com/obsproject/obs-deps/blob/2026-10-23/deps.qt/qt6.ps1">Windows Qt build recipe</a>
+      lists the modules, checksums and patch for the <a href="https://download.qt.io/archive/qt/6.11/6.11.1/submodules/">Qt 6.11.1 sources</a>.</li>
+  <li>The <a href="https://github.com/obsproject/obs-deps/blob/2026-10-23/deps.ffmpeg/99-ffmpeg.ps1">FFmpeg 8.1.2 build recipe</a> enables
+      shared libraries, GPL, version 3 and x264. The <a href="https://github.com/obsproject/obs-deps/tree/2026-10-23/deps.ffmpeg">media dependency recipes</a>
+      and <a href="https://github.com/obsproject/obs-deps/tree/2026-10-23/deps.windows">Windows dependency recipes</a> identify source versions and patches
+      for components including x264, SRT, librist, libdatachannel and curl.
+      The OBS dependency notices include entries for build tools as well as runtime libraries.</li>
+</ul>
+</html>

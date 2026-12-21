@@ -1,0 +1,235 @@
+diff --git a/plugins/obs-browser/obs-browser-plugin.cpp b/plugins/obs-browser/obs-browser-plugin.cpp
+index 985b72b..1bd6b34 100644
+--- a/plugins/obs-browser/obs-browser-plugin.cpp
++++ b/plugins/obs-browser/obs-browser-plugin.cpp
+@@ -326,6 +326,12 @@ static void BrowserInit(void)
+ 	prod_ver << " OBS/";
+ 	prod_ver << std::to_string(obs_maj) << "." << std::to_string(obs_min) << "." << std::to_string(obs_pat);
+ 
++	// tag prism user agent so servers can identify prism traffic -- begin
++#ifdef PLS_PRISM_VERSION
++	prod_ver << " NAVER(pc; prism; prism-pc; " << PLS_PRISM_VERSION << ";)";
++#endif
++	// tag prism user agent so servers can identify prism traffic -- end
++
+ 	CefString(&settings.user_agent_product) = prod_ver.str();
+ 
+ #ifdef ENABLE_BROWSER_QT_LOOP
+@@ -349,11 +355,11 @@ static void BrowserInit(void)
+ 		accepted_languages += ",";
+ 		accepted_languages += "en-US,en";
+ 	} else {
+-		accepted_languages = "en-US,en";
++		accepted_languages = "en-US,en,ko-KR,ko";
+ 	}
+ 
+ 	BPtr<char> conf_path_abs = os_get_abs_path_ptr(conf_path);
+-	CefString(&settings.locale) = obs_get_locale();
++	CefString(&settings.locale) = obs_locale.substr(0, obs_locale.find_last_of('-'));
+ 	CefString(&settings.accept_language_list) = accepted_languages;
+ #if CHROME_VERSION_BUILD <= 6533
+ 	settings.persist_user_preferences = 1;
+diff --git a/plugins/obs-browser/panel/browser-panel-client.cpp b/plugins/obs-browser/panel/browser-panel-client.cpp
+index 4da3b8a..121a9e1 100644
+--- a/plugins/obs-browser/panel/browser-panel-client.cpp
++++ b/plugins/obs-browser/panel/browser-panel-client.cpp
+@@ -1,7 +1,9 @@
+ #include "browser-panel-client.hpp"
++#include "pls-browser-ext.h"
+ #include <util/dstr.h>
+ 
+ #include <QUrl>
++#include <QMetaObject>
+ #include <QDesktopServices>
+ #include <QApplication>
+ #include <QMenu>
+@@ -159,6 +161,19 @@ bool QCefBrowserClient::OnBeforeBrowse(CefRefPtr<CefBrowser> browser, CefRefPtr<
+ 	return false;
+ }
+ 
++// inject custom request headers configured on the panel widget -- begin
++CefRefPtr<CefResourceRequestHandler> QCefBrowserClient::GetResourceRequestHandler(CefRefPtr<CefBrowser>,
++										  CefRefPtr<CefFrame>,
++										  CefRefPtr<CefRequest>, bool, bool,
++										  const CefString &, bool &)
++{
++	if (!widget || widget->headers.empty())
++		return nullptr;
++
++	return new PLSCefResourceRequestHandler(widget->headers);
++}
++// inject custom request headers configured on the panel widget -- end
++
+ bool QCefBrowserClient::OnOpenURLFromTab(CefRefPtr<CefBrowser>, CefRefPtr<CefFrame>, const CefString &target_url,
+ 					 CefRequestHandler::WindowOpenDisposition, bool)
+ {
+@@ -180,7 +195,7 @@ void QCefBrowserClient::OnLoadError(CefRefPtr<CefBrowser> browser, CefRefPtr<Cef
+ 	}
+ 
+ 	struct dstr html;
+-	char *path = obs_module_file("error.html");
++	char *path = obs_module_file("prism-error.html");
+ 	char *errorPage = os_quick_read_utf8_file(path);
+ 
+ 	dstr_init_copy(&html, errorPage);
+@@ -417,6 +432,9 @@ void QCefBrowserClient::OnLoadStart(CefRefPtr<CefBrowser>, CefRefPtr<CefFrame> f
+ 		return;
+ 	}
+ 
++	if (allowJavaScriptClose)
++		return;
++
+ 	std::string script = "window.close = () => ";
+ 	script += "console.log(";
+ 	script += "'OBS browser docks cannot be closed using JavaScript.'";
+@@ -435,6 +453,9 @@ void QCefBrowserClient::OnLoadEnd(CefRefPtr<CefBrowser>, CefRefPtr<CefFrame> fra
+ 	} else if (!script.empty()) {
+ 		frame->ExecuteJavaScript(script, CefString(), 0);
+ 	}
++
++	if (widget)
++		QMetaObject::invokeMethod(widget.data(), "loadEnded", Qt::QueuedConnection);
+ }
+ 
+ bool QCefBrowserClient::OnJSDialog(CefRefPtr<CefBrowser>, const CefString &,
+diff --git a/plugins/obs-browser/panel/browser-panel-client.hpp b/plugins/obs-browser/panel/browser-panel-client.hpp
+index ad23151..3e7d9e1 100644
+--- a/plugins/obs-browser/panel/browser-panel-client.hpp
++++ b/plugins/obs-browser/panel/browser-panel-client.hpp
+@@ -20,10 +20,12 @@ class QCefBrowserClient : public CefClient,
+ 			  public CefJSDialogHandler {
+ 
+ public:
+-	inline QCefBrowserClient(QCefWidgetInternal *widget_, const std::string &script_, bool allowAllPopups_)
++	inline QCefBrowserClient(QCefWidgetInternal *widget_, const std::string &script_, bool allowAllPopups_,
++					 bool allowJavaScriptClose_)
+ 		: widget(widget_),
+ 		  script(script_),
+-		  allowAllPopups(allowAllPopups_)
++		  allowAllPopups(allowAllPopups_),
++		  allowJavaScriptClose(allowJavaScriptClose_)
+ 	{
+ 	}
+ 
+@@ -60,6 +62,12 @@ public:
+ 	virtual bool OnBeforeBrowse(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
+ 				    CefRefPtr<CefRequest> request, bool user_gesture, bool is_redirect) override;
+ 
++	// inject custom request headers configured on the panel widget
++	virtual CefRefPtr<CefResourceRequestHandler>
++	GetResourceRequestHandler(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
++				  CefRefPtr<CefRequest> request, bool is_navigation, bool is_download,
++				  const CefString &request_initiator, bool &disable_default_handling) override;
++
+ 	virtual void OnLoadError(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
+ 				 CefLoadHandler::ErrorCode errorCode, const CefString &errorText,
+ 				 const CefString &failedUrl) override;
+@@ -116,9 +124,10 @@ public:
+ 				const CefString &default_prompt_text, CefRefPtr<CefJSDialogCallback> callback,
+ 				bool &suppress_message) override;
+ 
+-	QCefWidgetInternal *widget = nullptr;
++	QPointer<QCefWidgetInternal> widget = nullptr;
+ 	std::string script;
+ 	bool allowAllPopups;
++	bool allowJavaScriptClose;
+ 
+ 	IMPLEMENT_REFCOUNTING(QCefBrowserClient);
+ };
+diff --git a/plugins/obs-browser/panel/browser-panel-internal.hpp b/plugins/obs-browser/panel/browser-panel-internal.hpp
+index e689bb2..bf54e3d 100644
+--- a/plugins/obs-browser/panel/browser-panel-internal.hpp
++++ b/plugins/obs-browser/panel/browser-panel-internal.hpp
+@@ -4,7 +4,9 @@
+ #include <QPointer>
+ #include "browser-panel.hpp"
+ #include "cef-headers.hpp"
++#include "PLSBrowserPanel.h"
+ 
++#include <map>
+ #include <vector>
+ #include <mutex>
+ 
+@@ -21,7 +23,7 @@ extern std::vector<PopupWhitelistInfo> forced_popups;
+ 
+ /* ------------------------------------------------------------------------- */
+ 
+-class QCefWidgetInternal : public QCefWidget {
++class QCefWidgetInternal : public PLSQCefWidget {
+ 	Q_OBJECT
+ 
+ public:
+@@ -31,6 +33,8 @@ public:
+ 	CefRefPtr<CefBrowser> cefBrowser;
+ 	std::string url;
+ 	std::string script;
++	// custom request headers applied to this panel's requests
++	std::map<std::string, std::string> headers;
+ 	CefRefPtr<CefRequestContext> rqc;
+ 	QTimer timer;
+ #ifndef __APPLE__
+@@ -38,6 +42,7 @@ public:
+ 	QPointer<QWidget> container;
+ #endif
+ 	bool allowAllPopups_ = false;
++	bool allowJavaScriptClose_ = false;
+ 
+ 	virtual void resizeEvent(QResizeEvent *event) override;
+ 	virtual void showEvent(QShowEvent *event) override;
+diff --git a/plugins/obs-browser/panel/browser-panel.cpp b/plugins/obs-browser/panel/browser-panel.cpp
+index e6751de..2390fa7 100644
+--- a/plugins/obs-browser/panel/browser-panel.cpp
++++ b/plugins/obs-browser/panel/browser-panel.cpp
+@@ -2,6 +2,7 @@
+ #include "browser-panel-client.hpp"
+ #include "cef-headers.hpp"
+ #include "browser-app.hpp"
++#include "pls-browser-ext.h"
+ 
+ #include <QWindow>
+ #include <QApplication>
+@@ -96,7 +97,7 @@ public:
+ 	IMPLEMENT_REFCOUNTING(CookieCheck);
+ };
+ 
+-struct QCefCookieManagerInternal : QCefCookieManager {
++struct QCefCookieManagerInternal : PLSQCefCookieManagerBase {
+ 	CefRefPtr<CefCookieManager> cm;
+ 	CefRefPtr<CefRequestContext> rc;
+ 
+@@ -162,12 +163,16 @@ struct QCefCookieManagerInternal : QCefCookieManager {
+ 		CefRefPtr<CookieCheck> c = new CookieCheck(callback, cookie);
+ 		cm->VisitUrlCookies(site, false, c);
+ 	}
++
++	// expose CEF handles; read/write cookies is implemented in PLSQCefCookieManagerBase
++	virtual CefRefPtr<CefCookieManager> GetCefCookieManager() const override { return cm; }
++	virtual CefRefPtr<CefRequestContext> GetCefRequestContext() const override { return rc; }
+ };
+ 
+ /* ------------------------------------------------------------------------- */
+ 
+ QCefWidgetInternal::QCefWidgetInternal(QWidget *parent, const std::string &url_, CefRefPtr<CefRequestContext> rqc_)
+-	: QCefWidget(parent),
++	: PLSQCefWidget(parent),
+ 	  url(url_),
+ 	  rqc(rqc_)
+ {
+@@ -346,7 +351,7 @@ void QCefWidgetInternal::Init()
+ 			windowInfo.SetAsChild((CefWindowHandle)handle, CefRect(0, 0, size.width(), size.height()));
+ 
+ 			CefRefPtr<QCefBrowserClient> browserClient =
+-				new QCefBrowserClient(this, script, allowAllPopups_);
++				new QCefBrowserClient(this, script, allowAllPopups_, allowJavaScriptClose_);
+ 
+ 			CefBrowserSettings cefBrowserSettings;
+ 			cefBrowser = CefBrowserHost::CreateBrowserSync(windowInfo, browserClient, url,
+@@ -530,7 +535,7 @@ bool QCefWidgetInternal::zoomPage(int direction)
+ 
+ /* ------------------------------------------------------------------------- */
+ 
+-struct QCefInternal : QCef {
++struct QCefInternal : PLSQCefBase {
+ 	virtual bool init_browser(void) override;
+ 	virtual bool initialized(void) override;
+ 	virtual bool wait_for_browser_init(void) override;

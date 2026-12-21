@@ -1,0 +1,39 @@
+PRISM Browser Source Interaction third-party notices
+===================================================
+
+Parts of the Windows Interaction implementation are adapted from CEF sample
+code. The Chromium-derived IME code is carried through the CEF sample.
+
+Copyright (c) 2015 The Chromium Embedded Framework Authors. All rights reserved.
+
+Copyright 2016 The Chromium Embedded Framework Authors. Portions copyright
+2013 The Chromium Authors. All rights reserved.
+
+The CEF license is in LICENSE (LICENSE.txt in the Windows distribution).
+The Chromium license is in LICENSE.chromium.txt.
+
+Upstream source references
+--------------------------
+
+CEF reference revision for the window code and helpers
+https://github.com/chromiumembedded/cef/tree/f1c41e4b1392ef8816171c4d51a2fca308db5501
+
+- interaction_view_win.cpp adapts code from tests/cefclient/browser/osr_window_win.cc,
+  tests/shared/browser/util_win.cc and tests/shared/browser/geometry_util.cc.
+- interaction_view_win.h adapts declarations from
+  tests/cefclient/browser/osr_window_win.h.
+- interaction_main_win.cpp adapts the screen-coordinate and cursor handling
+  from tests/cefclient/browser/osr_window_win.cc.
+- interaction_util_win.hpp adapts GetUserDataPtr from tests/shared/browser/util_win.h,
+  GetWindowScaleFactor from tests/cefclient/browser/root_window_win.cc and
+  LogicalToDevice from tests/shared/browser/geometry_util.cc. GetDeviceScaleFactor
+  is adapted from tests/shared/browser/util_win.cc in CEF branch 4430.
+  https://github.com/chromiumembedded/cef/blob/4430/tests/shared/browser/util_win.cc
+- osr_ime_handler_win.cc and osr_ime_handler_win.h originate from the CEF
+  sample files of the same names in tests/cefclient/browser. The CEF sample
+  identifies Chromium's ui/base/ime/win/imm32_manager.cc as its basis.
+  https://github.com/chromiumembedded/cef/tree/4430/tests/cefclient/browser
+  https://github.com/chromium/chromium/blob/30.0.1599.101/ui/base/ime/win/imm32_manager.cc
+
+Related interface declarations are in interaction_view.h, interaction_main.h
+and interaction_main_win.h.

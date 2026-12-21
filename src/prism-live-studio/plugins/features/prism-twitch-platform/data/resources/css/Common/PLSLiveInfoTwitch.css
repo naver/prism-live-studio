@@ -1,0 +1,135 @@
+QLabel[fieldLabel="true"] {
+	font-size: 14px;
+	font-weight: bold;
+    background: transparent;
+}
+QWidget#titleColumn {
+	min-height: 40px;
+	max-height: 40px;
+}
+QToolButton#categoryClearButton {
+	min-width: 16px;
+	max-width: 16px;
+	min-height: 16px;
+	max-height: 16px;
+}
+QComboBox#contentClassificationButton {
+	min-height: var(--input_height);
+	max-height: var(--input_height);
+	font-size: 14px;
+	font-weight: normal;
+	padding: var(--input_padding) var(--input_text_padding);
+	margin: 0;
+	height: var(--input_height);
+	border: 1px solid var(--input_bg);
+	border-radius: var(--border_radius);
+	background-color: var(--input_bg);
+	height: 30px;
+}
+QComboBox#contentClassificationButton:hover,
+QComboBox#contentClassificationButton:focus {
+	border-color: var(--input_border_hover);
+	background-color: var(--input_bg);
+}
+QComboBox#contentClassificationButton[expanded="true"]:enabled,
+QComboBox#contentClassificationButton[expanded="true"]:enabled:hover {
+	border-color: var(--input_border_hover);
+	background-color: var(--input_bg);
+	border-bottom-left-radius: 0px;
+	border-bottom-right-radius: 0px;
+}
+QComboBox#contentClassificationButton:pressed,
+QComboBox#contentClassificationButton[expanded="true"]:enabled:focus {
+	border-color: var(--input_border_hover);
+	background-color: var(--input_bg);
+}
+QComboBox#contentClassificationButton:disabled {
+	border-color: var(--input_bg);
+	background-color: var(--input_bg);
+}
+QPushButton[tagPill="true"],
+QPushButton[classificationPill="true"] {
+	min-width: 0px;
+	min-height: 24px;
+	max-height: 24px;
+	height: 24px;
+	font-size: 12px;
+	font-weight: normal;
+	padding-left: 10px;
+	padding-right: 6px;
+	qproperty-iconSize: 16px 16px;
+    border: none;
+}
+QPushButton[tagPill="true"]:hover,
+QPushButton[tagPill="true"]:pressed,
+QPushButton[tagPill="true"]:disabled,
+QLabel#tagLimitLabel,
+QLabel#tagCountLabel,
+QLabel#classificationHelpLabel,
+QLabel#brandedContentLabel {
+	font-size: 12px;
+	font-weight: normal;
+    background: transparent;
+}
+QLabel#tagCountLabel {
+	min-width: 42px;
+	max-width: 42px;
+}
+QLabel#brandedFieldLabel {
+	min-height: 20px;
+	max-height: 20px;
+	font-size: 14px;
+	font-weight: bold;
+    background: transparent;
+}
+QLabel#brandedContentLabel {
+	padding-left: 24px;
+}
+QWidget#contentClassificationPopup {
+	min-height: 0px;
+	max-height: 360px;
+    border: 1px solid var(--border_color);
+	border-radius: var(--border_radius);
+	background-color: var(--bg_base);
+}
+QScrollArea#contentClassificationScroll {
+    min-height: 60px;
+	max-height: 320px;
+    border: none;
+    background: var(--bg_base);
+}
+QScrollArea#contentClassificationScroll QScrollBar:vertical {
+	width: 10px;
+	margin: 0px;
+	border: none;
+}
+QWidget#contentClassificationContent {
+	background-color: var(--bg_base);
+}
+QLabel#contentClassificationGuideLabel {
+	font-size: 12px;
+	font-weight: normal;
+    background: transparent;
+}
+QWidget#contentClassificationRow {
+	border: 1px solid transparent;
+	border-radius: var(--border_radius);
+	background-color: var(--bg_base);
+}
+QWidget#contentClassificationRow:hover {
+	background-color: var(--list_item_bg_hover);
+	border-color: var(--highlight_color);
+}
+QWidget#contentClassificationRow:disabled {
+	background-color: var(--bg_base);
+	border-color: transparent;
+}
+QLabel#contentClassificationDescription {
+	padding-left: 24px;
+	font-size: 12px;
+	font-weight: normal;
+    background: transparent;
+}
+#TwitchLiveInfoWidget #languageCombo,#TwitchLiveInfoWidget #titleEdit,#TwitchLiveInfoWidget #categorySearch,#TwitchLiveInfoWidget #tagSearch{
+	height: 30px;
+}

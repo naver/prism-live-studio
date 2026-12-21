@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SceneTemplateToast</class>
+ <widget class="QFrame" name="SceneTemplateToast">
+  <property name="minimumSize">
+   <size><width>325</width><height>0</height></size>
+  </property>
+  <property name="maximumSize">
+   <size><width>325</width><height>16777215</height></size>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <property name="leftMargin"><number>15</number></property>
+   <property name="topMargin"><number>10</number></property>
+   <property name="rightMargin"><number>5</number></property>
+   <property name="bottomMargin"><number>15</number></property>
+   <property name="spacing"><number>0</number></property>
+   <item>
+    <widget class="QLabel" name="descLabel">
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="horizontalSpacer">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+     <property name="sizeHint" stdset="0">
+      <size><width>12</width><height>0</height></size>
+     </property>
+    </spacer>
+   </item>
+   <item alignment="Qt::AlignmentFlag::AlignTop">
+    <widget class="QPushButton" name="refreshBtn">
+     <property name="minimumSize"><size><width>16</width><height>16</height></size></property>
+     <property name="maximumSize"><size><width>16</width><height>16</height></size></property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="buttonSpacer">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>6</width><height>0</height></size></property>
+    </spacer>
+   </item>
+   <item alignment="Qt::AlignmentFlag::AlignTop">
+    <widget class="QPushButton" name="closeBtn">
+     <property name="minimumSize"><size><width>16</width><height>16</height></size></property>
+     <property name="maximumSize"><size><width>16</width><height>16</height></size></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

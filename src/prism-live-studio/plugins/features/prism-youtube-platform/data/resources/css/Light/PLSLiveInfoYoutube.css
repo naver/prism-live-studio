@@ -1,0 +1,160 @@
+#PLSLiveInfoYoutube > QLabel {
+    font-size: 14px;
+    font-weight: bold;
+    background-color: transparent;
+}
+#PLSLiveInfoYoutube QListWidget {
+    border: 1px solid var(--border_color);
+    border-radius: 3px;
+    outline: none;
+    font-size: 14px;
+}
+#PLSLiveInfoYoutube QListWidget::item {
+    height: 56px;
+}
+#PLSLiveInfoYoutube QListWidget .QWidget {
+    height: 56px;
+}
+#PLSLiveInfoYoutube QListWidget .QWidget QLabel {    background-color: transparent;
+}
+#PLSLiveInfoYoutube QListWidget .QWidget #categoryLabel {
+    font-size: 14px;
+}
+#dualWidget #dualImageLabel {
+    margin: 0px;
+    padding: 0px;
+    min-height: 30px;
+    max-height: 30px;
+    max-width: 30px;
+    min-width: 30px;
+    background-color: transparent;
+    color: transparent;
+}
+#dualWidget[dualModel="h"] #dualImageLabel {
+    image: url("prism-youtube-platform:images/Dark/liveinfo/ic_dualoutput_liveinfo_horizontal.svg");
+}
+#dualWidget[dualModel="v"] #dualImageLabel {
+    image: url("prism-youtube-platform:images/Dark/liveinfo/ic_dualoutput_liveinfo_vertical.svg");
+}
+#dualWidget #dualTitleLabel {
+    font-size: 20px;
+    font-weight: bold;
+}
+#PLSLiveInfoYoutube QPushButton[useFor="Ok"],
+#PLSLiveInfoYoutube QPushButton[useFor="Cancel"] {
+	min-width: 128px;
+	max-width: 128px;
+	min-height: 40px;
+	max-height: 40px;
+}
+#PLSLiveInfoYoutube QComboBox,
+#PLSLiveInfoYoutube PLSScheduleCombox,
+#PLSLiveInfoYoutube #sPushButton,
+#PLSLiveInfoYoutube #bottomButtonWidget QPushButton {
+	border: none;
+	border-image: none;
+	outline: none;
+}
+#PLSLiveInfoYoutube #comboBoxPublic,
+#PLSLiveInfoYoutube #comboBoxCategory {
+	margin: 0;
+	padding: 0 0 0 12px;
+	height: 40px;
+	min-height: 40px;
+	max-height: 40px;
+}
+#PLSLiveInfoYoutube #titleWidget {    background-color: transparent;
+}
+#PLSLiveInfoYoutube #scrollArea  {
+        border:none;
+    background-color: transparent;
+}
+#PLSLiveInfoYoutube #scrollAreaWidgetContents_2 {
+        border:none;
+}
+#PLSLiveInfoYoutube #thumWidget {
+    margin: 0px 0px 0px 0px;
+    min-height: 120px;
+    max-height: 120px;
+    background-color: transparent;
+}
+#PLSLiveInfoYoutube #thumWidget #thumbnailButton {
+    margin: 0;
+    min-width: 214px;
+    max-width: 214px;
+    min-height: 120px;
+    max-height: 120px;
+}
+#PLSLiveInfoYoutube #thumWidget #thumDetailLabel {
+    font-size: 12px;
+    font-weight: normal;
+}
+#PLSLiveInfoYoutube #midwidget > QLabel {
+	min-width: 110px;
+	max-width: 110px;
+	font-size: 14px;
+	min-height: 40px;
+    font-weight: bold;
+    background-color: transparent;
+}
+#PLSLiveInfoYoutube #midwidget > #describeLabel {
+	max-height: 40px;
+}
+#PLSLiveInfoYoutube #formLeftWidget {
+	min-width:110px;
+	max-width: 110px;
+    background-color: transparent;
+	min-height: 40px;
+}
+#PLSLiveInfoYoutube #formLeftWidget #formLeftWidget_title{
+	font-size: 14px;
+    font-weight: bold;
+    background-color: transparent;
+}
+#PLSLiveInfoYoutube #formLeftWidget #formLeftWidget_icon{
+	min-width: 18px;
+	max-width: 18px;
+	min-height: 18px;
+	max-height: 18px;
+	margin: 0px;
+	padding: 0px;
+	border: none;
+    background-color: transparent;
+	image: url("prism-youtube-platform:images/Light/liveinfo/ic-help-off-normal.svg");
+}
+#PLSLiveInfoYoutube #formLeftWidget #formLeftWidget_icon:hover {
+	image: url("prism-youtube-platform:images/Light/liveinfo/ic-help-off-over.svg");
+}
+#PLSLiveInfoYoutube #bottomWidget {
+	min-height: 79px;
+	max-height: 79px;
+}
+#PLSLiveInfoYoutube  #bottomWidget #lineView {
+	min-height: 1px;
+	max-height: 1px;
+	margin-bottom: 0px;
+}
+#PLSLiveInfoYoutube #textEditDescribe {
+	min-height: 80px;
+	max-height: 80px;
+}
+#PLSLiveInfoYoutube #textEditDescribe,
+#PLSLiveInfoYoutube #lineEditTitle {
+	font-size: 14px;
+	border-radius: 3px;
+}
+#PLSLiveInfoYoutube #lineEditTitle {
+    margin: 0px;
+    padding: 0px 0px 0px 8px;
+}
+#PLSLiveInfoYoutube #sPushButton QLabel {    background-color: transparent;
+}
+#PLSLiveInfoYoutube #latencyRadioWidget #ultraLowTipLabel {
+	font-size: 12px;
+	font-weight: normal;
+}
+#PLSLiveInfoYoutube #latencyRadioWidget QToolTip {
+		max-width:   510px;
+		margin:  2px;
+		padding:5px;
+}

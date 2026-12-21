@@ -1,0 +1,21 @@
+PLSSearchLineEdit QToolButton#searchButton {
+	min-width: 22px;
+	max-width: 22px;
+	min-height: 22px;
+	max-height: 22px;
+	padding: 0px;
+	margin: 0px;
+	background: transparent;
+	border:none;
+}
+PLSSearchLineEdit QToolButton#clearButton {
+	min-width: 16px;
+	max-width: 16px;
+	min-height: 16px;
+	max-height: 16px;
+	padding: 0px;
+	margin: 0px;
+	background-color: transparent;
+    border: none;
+    background: transparent;
+}

@@ -1,0 +1,13 @@
+diff --git a/frontend/widgets/OBSBasic.hpp b/frontend/widgets/OBSBasic.hpp
+index d5917d1603cc7a010f4738e92ec22913b37b2b8d..3bc7e4f6457cc4f935bd7f4ab03e4fb3e49393c1 100644
+--- a/frontend/widgets/OBSBasic.hpp
++++ b/frontend/widgets/OBSBasic.hpp
+@@ -20,6 +20,8 @@
+ #include "ui_OBSBasic.h"
+ #include "OBSMainWindow.hpp"
+ 
++#include "pls-include.hpp"
++
+ #include <OBSApp.hpp>
+ #include <components/AccessibleAlignmentSelector.hpp>
+ #include <oauth/Auth.hpp>

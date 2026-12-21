@@ -1,0 +1,92 @@
+QFrame#PLSOnboardingStepWindow {
+    min-width: 509px;
+    max-width: 509px;
+    min-height: 294px;
+    max-height: 294px;
+    background-color: transparent;
+    border: 0;
+}
+
+QFrame#cardFrame {
+    min-width: 460px;
+    max-width: 460px;
+    min-height: 254px;
+    max-height: 254px;
+    background-color: var(--bg_window);
+    border: 0;
+    border-radius: 16px;
+}
+
+QLabel#titleLabel {
+    color: var(--text);
+}
+
+QLabel#eyebrowLabel,
+QLabel#versionLabel {
+    color: var(--text_muted);
+}
+
+QLabel#eyebrowLabel {
+    font-size: 12px;
+}
+
+QLabel#versionLabel {
+    font-size: 12px;
+}
+
+QLabel#titleLabel {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QLabel#descriptionLabel {
+    color: var(--text_muted);
+    font-size: 14px;
+}
+
+QPushButton#backButton,
+QPushButton#nextButton,
+QPushButton#getStartedButton {
+    min-width: 66px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+QPushButton#backButton {
+    background-color: var(--button_bg);
+    color: var(--text);
+}
+
+QPushButton#backButton:hover {
+    background-color: var(--button_bg_hover);
+}
+
+QPushButton#nextButton,
+QPushButton#getStartedButton {
+    background-color: var(--primary_lighter);
+    color: var(--black1);
+    font-weight: bold;
+}
+
+QPushButton#nextButton:hover,
+QPushButton#getStartedButton:hover {
+    background-color: var(--primary_light);
+}
+
+QFrame#progressSegment1,
+QFrame#progressSegment2,
+QFrame#progressSegment3 {
+    min-width: 48px;
+    max-width: 48px;
+    min-height: 4px;
+    max-height: 4px;
+    background-color: var(--button_bg);
+    border-radius: 2px;
+}
+
+QFrame#progressSegment1[active="true"],
+QFrame#progressSegment2[active="true"],
+QFrame#progressSegment3[active="true"] {
+    background-color: var(--primary_lighter);
+}

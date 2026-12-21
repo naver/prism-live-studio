@@ -1,0 +1,40 @@
+#ToResolutionBtn {
+	min-height: 32px;
+	max-height: 32px;
+	height: 32px;
+	margin: 0px;
+	padding: 0px 15px;
+	border-radius: 3px;
+	font-size: 13px;
+	font-weight: bold;
+	spacing: 5px;
+	background-color: transparent;
+	border: 1px solid transparent;
+}
+#ToResolutionBtn:hover {
+	background-color: var(--button_bg_hover);
+	border-color: transparent;
+}
+#ToResolutionBtn:pressed {
+	background-color: var(--button_bg_down);
+	border-color: var(--button_border_focus);
+}
+#ToResolutionBtn:disabled {
+	background-color: var(--button_bg_disabled);
+	border: 1px solid var(--button_border);
+}
+#ToResolutionBtn::indicator {
+	margin: 0px;
+	padding: 0px;
+	height: 15px;
+	min-width: 14px;
+	max-width: 14px;
+	image: url(libprism:images/Light/live-info/ic-setting-liveinfo-normal.svg);
+	background-color: transparent;
+}
+#ToResolutionBtn::indicator:hover,
+#ToResolutionBtn::indicator:pressed,
+#ToResolutionBtn::indicator:checked,
+#ToResolutionBtn::indicator:disabled {
+	image: url(libprism:images/Light/live-info/ic-setting-liveinfo-normal.svg);
+}

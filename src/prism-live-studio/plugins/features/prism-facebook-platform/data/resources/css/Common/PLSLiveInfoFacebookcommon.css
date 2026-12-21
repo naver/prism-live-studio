@@ -1,0 +1,64 @@
+#PLSLiveInfoFacebook {
+    min-height: 400px;
+}
+
+#PLSLiveInfoFacebook #titleWidget {
+    min-height: 64px;
+    max-height: 64px;
+}
+
+#PLSLiveInfoFacebook #labelOpen,
+#PLSLiveInfoFacebook #labelTitle,
+#PLSLiveInfoFacebook #labelDescription {
+    min-width: 105px;
+    max-width: 105px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#PLSLiveInfoFacebook #labelOpen,
+#PLSLiveInfoFacebook #labelTitle {
+    min-height: 40px;
+    max-height: 40px;
+}
+
+#PLSLiveInfoFacebook #labelDescription {
+    min-height: 120px;
+    max-height: 120px;
+}
+
+#PLSLiveInfoFacebook #shareFirstObject,
+#PLSLiveInfoFacebook #shareSecondObject {
+    min-width: 0px;
+    max-width: 272px;
+    min-height: 40px;
+    max-height: 40px;
+    margin: 0px;
+    padding: 0px;
+    border-radius: 3px;
+}
+
+#PLSLiveInfoFacebook #shareFirstObject #scheduletTitleLabel,
+#PLSLiveInfoFacebook #shareSecondObject #scheduletTitleLabel {
+    padding-left: 8px;
+}
+
+#PLSLiveInfoFacebook #titleField,
+#PLSLiveInfoFacebook #descriptionTitle {
+    min-width: 0px;
+    font-size: 14px;
+    border-radius: 3px;
+    placeholder-text-color: #666666;
+}
+
+#PLSLiveInfoFacebook #titleField {
+    min-height: 40px;
+    max-height: 40px;
+    padding: 0px 8px;
+}
+
+#PLSLiveInfoFacebook #descriptionTitle {
+    min-height: 120px;
+    max-height: 120px;
+    padding: 6px 8px;
+}

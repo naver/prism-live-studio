@@ -1,0 +1,13 @@
+diff --git a/frontend/utility/OBSProxyStyle.cpp b/frontend/utility/OBSProxyStyle.cpp
+index 29db5d3cf4ddae4df380fcdb512f0f5ce8007b54..9d6e9c54aee03c275f60c6317b1e28e1bdda5eb8 100644
+--- a/frontend/utility/OBSProxyStyle.cpp
++++ b/frontend/utility/OBSProxyStyle.cpp
+@@ -12,6 +12,8 @@ int OBSProxyStyle::styleHint(StyleHint hint, const QStyleOption *option, const Q
+ 		return 1;
+ 	}
+ #endif
++	if (hint == SH_ToolTip_WakeUpDelay)
++		return 0;
+ 
+ 	return QProxyStyle::styleHint(hint, option, widget, returnData);
+ }

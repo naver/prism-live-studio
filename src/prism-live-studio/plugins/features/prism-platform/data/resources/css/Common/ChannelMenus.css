@@ -1,0 +1,69 @@
+QMenu#dualMenu {
+    qproperty-minimumSize: 210px 56px;
+    qproperty-maximumSize: 16777215px 136px;
+}
+QMenu#channelActionsMenu {
+    qproperty-minimumSize: 210px 0px;
+    qproperty-maximumSize: 16777215px 999px;
+}
+QMenu#dualMenu,
+QMenu#channelActionsMenu {
+    background-color: var(--bg_window);
+    color: var(--text);
+    border: 1px solid var(--border_color);
+    border-radius: var(--border_radius);
+    padding: var(--spacing_base);
+}
+QMenu#dualMenu::item,
+QMenu#channelActionsMenu::item {
+    min-height: 28px;
+    max-height: 28px;
+    color: var(--text);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--border_radius);
+}
+QMenu#dualMenu::item {
+    min-width: 0px;
+    max-width: 16777215px;
+    padding: 0px 20px;
+}
+QMenu#channelActionsMenu::item {
+    min-width: 0px;
+    max-width: 16777215px;
+    padding: 0px;
+    padding-left: 20px;
+}
+QMenu#dualMenu::item:hover,
+QMenu#channelActionsMenu::item:hover {
+    background-color: var(--grey4);
+    border-color: var(--grey3);
+}
+QMenu#dualMenu::item:selected,
+QMenu#channelActionsMenu::item:selected {
+    background-color: var(--primary);
+    border-color: var(--primary_light);
+}
+QMenu#dualMenu::item:selected:hover,
+QMenu#channelActionsMenu::item:selected:hover {
+    background-color: var(--primary_light);
+    border-color: var(--primary_lighter);
+    color: var(--text);
+}
+QMenu#dualMenu::item:focus,
+QMenu#channelActionsMenu::item:focus {
+    border-color: var(--white3);
+}
+QMenu#dualMenu::item:disabled,
+QMenu#channelActionsMenu::item:disabled {
+    background-color: transparent;
+    color: var(--text_disabled);
+}
+QMenu#channelActionsMenu::separator {
+    height: 1px;
+    margin: 4px 20px;
+    background-color: var(--border_color);
+}
+QMenu#dualMenu::icon {
+    left: var(--padding_xlarge);
+}

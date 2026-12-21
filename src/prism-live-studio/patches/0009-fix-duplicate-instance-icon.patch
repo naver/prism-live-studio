@@ -1,0 +1,88 @@
+diff --git a/frontend/OBSApp.cpp b/frontend/OBSApp.cpp
+index d28e11697e3bdf51d6a476e982f6663d824f3281..604f6309b51b58627f96a2d355787c3a6707c732 100644
+--- a/frontend/OBSApp.cpp
++++ b/frontend/OBSApp.cpp
+@@ -83,6 +83,22 @@ extern "C" __declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
+ 
+ namespace {
+ 
++#ifdef _WIN32
++HICON getPrismTaskbarIcon()
++{
++	static HICON icon = [] {
++		HICON loadedIcon = static_cast<HICON>(LoadImageW(GetModuleHandleW(nullptr), L"IDI_ICON1", IMAGE_ICON, 0,
++								 0, LR_DEFAULTSIZE | LR_SHARED));
++		if (!loadedIcon) {
++			blog(LOG_WARNING, "Failed to load the PRISM taskbar icon from the executable resources");
++		}
++		return loadedIcon;
++	}();
++
++	return icon;
++}
++#endif
++
+ typedef struct UncleanLaunchAction {
+ 	bool useSafeMode = false;
+ 	bool sendCrashReport = false;
+@@ -953,7 +969,7 @@ OBSApp::OBSApp(int &argc, char **argv, profiler_name_store_t *store)
+ 	sleepInhibitor = os_inhibit_sleep_create("OBS Video/audio");
+ 
+ #ifndef __APPLE__
+-	setWindowIcon(QIcon::fromTheme("obs", QIcon(":/res/images/obs.png")));
++	setWindowIcon(QIcon(":/res/images/PRISMLiveStudioIcon.svg"));
+ #endif
+ 
+ 	setDesktopFileName("com.obsproject.Studio");
+@@ -1504,7 +1520,13 @@ bool OBSApp::notify(QObject *receiver, QEvent *e)
+ 	if (windowType == Qt::WindowType::Dialog || windowType == Qt::WindowType::Window ||
+ 	    windowType == Qt::WindowType::Tool) {
++#ifdef _WIN32
++		if (const HICON taskbarIcon = getPrismTaskbarIcon(); taskbarIcon) {
++			SendMessageW(reinterpret_cast<HWND>(window->winId()), WM_SETICON, ICON_BIG,
++				     reinterpret_cast<LPARAM>(taskbarIcon));
++		}
++#endif
+ 		OBSBasic *main = OBSBasic::Get();
+ 		if (main) {
+ 			main->SetDisplayAffinity(window);
+ 		}
+ 	}
+diff --git a/frontend/forms/obs.qrc b/frontend/forms/obs.qrc
+index 49d1165f865cb4c151252197db0792aaccf7daac..d8feb110331bfe2574acda5595bdf51a4f54fa9c 100644
+--- a/frontend/forms/obs.qrc
++++ b/frontend/forms/obs.qrc
+@@ -21,6 +21,7 @@
+     <file>images/obs_macos.svg</file>
+     <file>images/obs_paused.png</file>
+     <file>images/obs_paused_macos.svg</file>
++    <file alias="images/PRISMLiveStudioIcon.svg">../../../prism-live-studio/plugins/features/prism-logo/images/PRISMLiveStudioIcon.svg</file>
+     <file>images/tray_active.png</file>
+     <file>images/tray_active_macos.svg</file>
+     <file>images/paused.png</file>
+diff --git a/frontend/widgets/OBSBasicStats.cpp b/frontend/widgets/OBSBasicStats.cpp
+index e63b9f4d5cf62dff77945f746e2e0c5c5e0f4983..bfab1d0acaf4fe7b1f812af3bbd233a68830ed41 100644
+--- a/frontend/widgets/OBSBasicStats.cpp
++++ b/frontend/widgets/OBSBasicStats.cpp
+@@ -173,7 +173,7 @@ OBSBasicStats::OBSBasicStats(QWidget *parent, bool closable)
+ 
+ 	setWindowTitle(QTStr("Basic.Stats"));
+ #ifndef __APPLE__
+-	setWindowIcon(QIcon::fromTheme("obs", QIcon(":/res/images/obs.png")));
++	setWindowIcon(QIcon(":/res/images/PRISMLiveStudioIcon.svg"));
+ #endif
+ 
+ 	setWindowModality(Qt::NonModal);
+diff --git a/frontend/widgets/OBSProjector.cpp b/frontend/widgets/OBSProjector.cpp
+index 5a1649cfbd846eaff096faa16324f56ff858a4aa..7287b88cd5d880c1783dd340a371866645c87c90 100644
+--- a/frontend/widgets/OBSProjector.cpp
++++ b/frontend/widgets/OBSProjector.cpp
+@@ -44,7 +44,7 @@ OBSProjector::OBSProjector(QWidget *widget, obs_source_t *source_, int monitor,
+ 
+ 	type = type_;
+ #ifndef __APPLE__
+-	setWindowIcon(QIcon::fromTheme("obs", QIcon(":/res/images/obs.png")));
++	setWindowIcon(QIcon(":/res/images/PRISMLiveStudioIcon.svg"));
+ #endif
+ 
+ 	if (monitor == -1) {

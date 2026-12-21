@@ -1,0 +1,38 @@
+QMenu#AddChannelMenu {
+    background-color: var(--bg_window);
+    color: var(--text);
+    border: 1px solid var(--border_color);
+    border-radius: var(--border_radius);
+    padding: var(--spacing_base);
+}
+QMenu#AddChannelMenu::item {
+    min-height: 28px;
+    max-height: 28px;
+    min-width: 218px;
+    max-width: 218px;
+    padding: 0px 20px;
+    color: var(--text);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--border_radius);
+}
+QMenu#AddChannelMenu::item:hover {
+    background-color: var(--grey4);
+    border-color: var(--grey3);
+}
+QMenu#AddChannelMenu::item:selected {
+    background-color: var(--primary);
+    border-color: var(--primary_light);
+}
+QMenu#AddChannelMenu::item:selected:hover {
+    background-color: var(--primary_light);
+    border-color: var(--primary_lighter);
+    color: var(--text);
+}
+QMenu#AddChannelMenu::item:focus {
+    border-color: var(--white3);
+}
+QMenu#AddChannelMenu::item:disabled {
+    background-color: transparent;
+    color: var(--text_disabled);
+}

@@ -1,0 +1,102 @@
+QDialog#PLSCropImage {
+}
+
+#PLSCropImage #smallButton {
+	border: none;
+	background-color: transparent;
+	image:url("libimage-picker:images/crop/crop-small-icon.svg");
+	padding: 0;
+	margin: 0;
+	min-width: 25px;
+	max-width: 25px;
+	min-height: 21px;
+	max-height: 21px;
+    color: transparent;
+}
+#PLSCropImage #largeButton {
+	border: none;
+	background-color: transparent;
+	image: url("libimage-picker:images/crop/crop-large-icon.svg");
+	padding: 0;
+	margin: 0;
+	min-width: 25px;
+	max-width: 25px;
+	min-height: 21px;
+	max-height: 21px;
+    color: transparent;
+}
+#PLSCropImage #smallButton:hover,
+#PLSCropImage #largeButton:hover {
+	background-color: var(--button_bg_hover);
+}
+#PLSCropImage #smallButton:pressed,
+#PLSCropImage #largeButton:pressed {
+	background-color: var(--button_bg_down);
+}
+#PLSCropImage #slider {
+	min-width: 182px;
+	max-width: 182px;
+	min-height: 21px;
+	max-height: 21px;
+	margin: 0;
+}
+#PLSCropImage #slider::groove:horizontal {
+	height: 4px;
+	border: none;
+	border-radius: 2px;
+}
+#PLSCropImage #slider::sub-page:horizontal {
+	border: none;
+	border-radius: 2px;
+}
+#PLSCropImage #slider::add-page:horizontal {
+	border: none;
+	border-radius: 2px;
+}
+#PLSCropImage #slider::handle:horizontal {
+	image: url("libprism:images/Dark/slider/img-handle-normal.svg");
+    background: transparent;
+	border: none;
+	height: 14px;
+	width: 14px;
+	margin: -5px -2px;
+}
+#PLSCropImage #slider::handle:horizontal:hover {
+	image: url("libprism:images/Dark/slider/img-handle-over.svg");
+    background: transparent;
+	border: none;
+	height: 18px;
+	width: 18px;
+	margin: -7px -2px;
+}
+#PLSCropImage #slider::sub-page:horizontal:disabled,
+#PLSCropImage #slider::add-page:horizontal:disabled {
+}
+#PLSCropImage #slider::handle:horizontal:disabled {
+	image: none;
+    background: transparent;
+	border: none;
+	width: 0;
+	height: 0;
+	margin: 0;
+}
+#PLSCropImage #lineWidget {
+	min-height: 1px;
+	max-height: 1px;
+	border: none;
+	border-top: 1px solid var(--grey5);
+}
+#PLSCropImage #backButton, #PLSCropImage #okButton, #PLSCropImage #cancelButton {
+	min-width: 128px;
+	max-width: 128px;
+	min-height: 40px;
+	max-height: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 3px;
+	font-size: 14px;
+	font-weight: normal;
+	font-style: normal;
+}

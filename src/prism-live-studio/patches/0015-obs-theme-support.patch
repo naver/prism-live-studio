@@ -1,0 +1,93 @@
+diff --git a/frontend/OBSApp.cpp b/frontend/OBSApp.cpp
+index fc6b17c1c..3087a2ddf 100644
+--- a/frontend/OBSApp.cpp
++++ b/frontend/OBSApp.cpp
+@@ -977,6 +977,8 @@ OBSApp::OBSApp(int &argc, char **argv, profiler_name_store_t *store)
+ 	  profilerNameStore(store),
+ 	  appLaunchUUID_(QUuid::createUuid())
+ {
++	pls_obs_app(this, &GetPreferredLocales);
++
+ 	installNativeEventFilter(new OBS::NativeEventFilter);
+ 
+ 	/* fix float handling */
+diff --git a/frontend/OBSApp.hpp b/frontend/OBSApp.hpp
+index 23e245d86..be4574c77 100644
+--- a/frontend/OBSApp.hpp
++++ b/frontend/OBSApp.hpp
+@@ -40,6 +40,8 @@
+ #include <string>
+ #include <vector>
+ 
++#include <utility/OBSThemeVariable.hpp>
++
+ typedef std::function<void()> VoidFunc;
+ 
+ Q_DECLARE_METATYPE(VoidFunc)
+@@ -135,6 +137,8 @@ private:
+ 	QPointer<QSocketNotifier> sigQuitNotifier{};
+ #endif
+ 
++	QHash<QString, OBSThemeVariable> currentThemeVars;
++
+ private slots:
+ 	void commitData(QSessionManager &manager);
+ 	void themeFileChanged(const QString &);
+@@ -171,6 +175,9 @@ public:
+ 	bool IsThemeDark() const { return currentTheme ? currentTheme->isDark : false; }
+ 	QStyle *GetInvisibleCursorStyle();
+ 
++	QColor GetThemeColor(const QString &var, const QColor &defval) const;
++	QString PrepareCSS(const QStringList &css) const;
++
+ 	void SetBranchData(const std::string &data);
+ 	std::vector<UpdateBranch> GetBranches();
+ 
+@@ -253,6 +260,7 @@ public slots:
+ 
+ signals:
+ 	void logLineAdded(int logLevel, const QString &message);
++	void StyleChanging();
+ 	void StyleChanged();
+ 
+ 	void logUploadFinished(OBS::LogFileType, const QString &fileUrl);
+diff --git a/frontend/OBSApp_Themes.cpp b/frontend/OBSApp_Themes.cpp
+index e5f7f3841..b3104a5f2 100644
+--- a/frontend/OBSApp_Themes.cpp
++++ b/frontend/OBSApp_Themes.cpp
+@@ -898,6 +898,7 @@ bool OBSApp::SetTheme(const QString &name)
+ 		themeWatcher->removePaths(themeWatcher->files());
+ 	}
+ 
++	emit StyleChanging();
+ 	setStyleSheet("");
+ 	currentTheme = theme;
+ 
+@@ -988,6 +989,7 @@ bool OBSApp::SetTheme(const QString &name)
+ 		}
+ 	}
+ 
++	currentThemeVars = vars;
+ 	const QString stylesheet = PrepareQSS(vars, contents);
+ 	const QPalette palette = PreparePalette(vars, defaultPalette);
+ 	setPalette(palette);
+@@ -1118,3 +1120,19 @@ bool OBSApp::InitTheme()
+ 
+ 	return true;
+ }
++
++QColor OBSApp::GetThemeColor(const QString &var, const QColor &defval) const
++{
++	if (auto iter = currentThemeVars.find(var); iter == currentThemeVars.end())
++		return defval;
++	else if (const auto &ctv = iter.value(); ctv.type == OBSThemeVariable::Color)
++		return ctv.userValue.isValid() ? ctv.userValue.value<QColor>() : ctv.value.value<QColor>();
++	else if (OBSThemeVariable tv(ctv); ResolveVariable(currentThemeVars, tv) && tv.type == OBSThemeVariable::Color)
++		return tv.userValue.isValid() ? tv.userValue.value<QColor>() : tv.value.value<QColor>();
++	return defval;
++}
++
++QString OBSApp::PrepareCSS(const QStringList &css) const
++{
++	return PrepareQSS(currentThemeVars, css);
++}

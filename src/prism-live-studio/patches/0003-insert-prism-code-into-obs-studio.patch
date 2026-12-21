@@ -1,0 +1,25 @@
+diff --git a/frontend/CMakeLists.txt b/frontend/CMakeLists.txt
+index 3883a5304..485bb7ffd 100644
+--- a/frontend/CMakeLists.txt
++++ b/frontend/CMakeLists.txt
+@@ -113,4 +113,7 @@ source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" PREFIX "Source Files" FILES ${ta
+ source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" PREFIX "Header Files" FILES ${target_hpp_sources})
+ source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" PREFIX "Qt Files" FILES ${target_qt_sources})
+ 
++#  include prism-app sources into obs-studio target
++include(${CMAKE_CURRENT_SOURCE_DIR}/../../prism-live-studio/cmake/insert-code-into-obs.cmake)
++
+ set_target_properties_obs(obs-studio PROPERTIES FOLDER frontend OUTPUT_NAME "$<IF:$<PLATFORM_ID:Windows>,obs64,obs>")
+diff --git a/plugins/CMakeLists.txt b/plugins/CMakeLists.txt
+index 397b703cc..a1b3f1a57 100644
+--- a/plugins/CMakeLists.txt
++++ b/plugins/CMakeLists.txt
+@@ -86,6 +86,8 @@ add_core_module(nv-filters PLATFORMS WINDOWS)
+ 
+ check_obs_browser()
+ 
++include("${CMAKE_CURRENT_SOURCE_DIR}/../../prism-live-studio/cmake/insert-code-into-obs-browser.cmake")
++
+ add_core_module(obs-ffmpeg)
+ add_core_module(obs-filters)
+ add_core_module(obs-libfdk)

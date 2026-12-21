@@ -1,0 +1,95 @@
+diff --git a/frontend/widgets/OBSBasic.hpp b/frontend/widgets/OBSBasic.hpp
+index 0a83fca239f63742d0a66d91b671cf4e9e634e97..d5917d1603cc7a010f4738e92ec22913b37b2b8d 100644
+--- a/frontend/widgets/OBSBasic.hpp
++++ b/frontend/widgets/OBSBasic.hpp
+@@ -705,6 +705,9 @@ private:
+ 				QIcon trayMask = QIcon(":/res/images/tray_active_macos.svg");
+ 				trayMask.setIsMask(true);
+ 				trayIcon->setIcon(QIcon::fromTheme("obs-tray", trayMask));
++#elif defined(_WIN32)
++				// Use PRISM active tray icon on Windows
++				trayIcon->setIcon(QIcon(":/resources/images/PrismActive.ico"));
+ #else
+ 				trayIcon->setIcon(
+ 					QIcon::fromTheme("obs-tray-active", QIcon(":/res/images/tray_active.png")));
+@@ -726,29 +729,41 @@ private:
+ #ifdef __APPLE__
+ 				QIcon trayIconFile = QIcon(":/res/images/obs_macos.svg");
+ 				trayIconFile.setIsMask(true);
++				trayIcon->setIcon(QIcon::fromTheme("obs-tray", trayIconFile));
++#elif defined(_WIN32)
++				// Restore PRISM tray icon when outputs stop
++				trayIcon->setIcon(QIcon(":/resources/images/PRISMLiveStudio.ico"));
+ #else
+ 				QIcon trayIconFile = QIcon(":/res/images/obs.png");
+-#endif
+ 				trayIcon->setIcon(QIcon::fromTheme("obs-tray", trayIconFile));
++#endif
+ 			}
+ 		} else if (outputHandler->Active() && trayIcon && trayIcon->isVisible()) {
+ 			if (os_atomic_load_bool(&recording_paused)) {
+ #ifdef __APPLE__
+ 				QIcon trayIconFile = QIcon(":/res/images/obs_paused_macos.svg");
+ 				trayIconFile.setIsMask(true);
++				trayIcon->setIcon(QIcon::fromTheme("obs-tray-paused", trayIconFile));
++#elif defined(_WIN32)
++				// Use PRISM paused tray icon on Windows
++				trayIcon->setIcon(QIcon(":/resources/images/PrismPaused.ico"));
+ #else
+ 				QIcon trayIconFile = QIcon(":/res/images/obs_paused.png");
+-#endif
+ 				trayIcon->setIcon(QIcon::fromTheme("obs-tray-paused", trayIconFile));
++#endif
+ 				TaskbarOverlaySetStatus(TaskbarOverlayStatusPaused);
+ 			} else {
+ #ifdef __APPLE__
+ 				QIcon trayIconFile = QIcon(":/res/images/tray_active_macos.svg");
+ 				trayIconFile.setIsMask(true);
++				trayIcon->setIcon(QIcon::fromTheme("obs-tray-active", trayIconFile));
++#elif defined(_WIN32)
++				// Keep PRISM active tray icon while outputs run
++				trayIcon->setIcon(QIcon(":/resources/images/PrismActive.ico"));
+ #else
+ 				QIcon trayIconFile = QIcon(":/res/images/tray_active.png");
+-#endif
+ 				trayIcon->setIcon(QIcon::fromTheme("obs-tray-active", trayIconFile));
++#endif
+ 				TaskbarOverlaySetStatus(TaskbarOverlayStatusActive);
+ 			}
+ 		}
+diff --git a/frontend/widgets/OBSBasic_Recording.cpp b/frontend/widgets/OBSBasic_Recording.cpp
+index 19981fc2bd053d97fb6e7dbd890fb79b7773bc4e..c678eca88c322b7f70510d7f28c72f34d7303e2e 100644
+--- a/frontend/widgets/OBSBasic_Recording.cpp
++++ b/frontend/widgets/OBSBasic_Recording.cpp
+@@ -307,10 +307,14 @@ void OBSBasic::PauseRecording()
+ #ifdef __APPLE__
+ 			QIcon trayIconFile = QIcon(":/res/images/obs_paused_macos.svg");
+ 			trayIconFile.setIsMask(true);
++			trayIcon->setIcon(QIcon::fromTheme("obs-tray-paused", trayIconFile));
++#elif defined(_WIN32)
++			// Use PRISM paused tray icon on Windows
++			trayIcon->setIcon(QIcon(":/resources/images/PrismPaused.ico"));
+ #else
+ 			QIcon trayIconFile = QIcon(":/res/images/obs_paused.png");
+-#endif
+ 			trayIcon->setIcon(QIcon::fromTheme("obs-tray-paused", trayIconFile));
++#endif
+ 		}
+ 
+ 		OnEvent(OBS_FRONTEND_EVENT_RECORDING_PAUSED);
+@@ -342,10 +346,14 @@ void OBSBasic::UnpauseRecording()
+ #ifdef __APPLE__
+ 			QIcon trayIconFile = QIcon(":/res/images/tray_active_macos.svg");
+ 			trayIconFile.setIsMask(true);
++			trayIcon->setIcon(QIcon::fromTheme("obs-tray-active", trayIconFile));
++#elif defined(_WIN32)
++			// Restore PRISM active tray icon after recording resumes
++			trayIcon->setIcon(QIcon(":/resources/images/PrismActive.ico"));
+ #else
+ 			QIcon trayIconFile = QIcon(":/res/images/tray_active.png");
+-#endif
+ 			trayIcon->setIcon(QIcon::fromTheme("obs-tray-active", trayIconFile));
++#endif
+ 		}
+ 
+ 		OnEvent(OBS_FRONTEND_EVENT_RECORDING_UNPAUSED);

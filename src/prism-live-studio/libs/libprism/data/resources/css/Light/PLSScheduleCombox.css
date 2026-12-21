@@ -1,0 +1,169 @@
+PLSScheduleCombox,
+PLSScheduleCombox[type="Ty_Normal"],
+PLSScheduleCombox[type="Ty_Hover"],
+PLSScheduleCombox[type="Ty_On"],
+PLSScheduleCombox[type="Ty_Disabled"] {
+	border: 1px solid var(--input_bg);
+	border-image: none;
+	border-radius: var(--border_radius);
+	outline: none;
+	padding: 0px;
+	min-height: 40px;
+	max-height: 40px;
+}
+PLSScheduleCombox,
+PLSScheduleCombox[type="Ty_Normal"] {
+	background-color: var(--input_bg);
+	border-color: var(--input_bg);
+}
+PLSScheduleCombox[type="Ty_Hover"] {
+	background-color: var(--input_bg_hover);
+	border-color: var(--input_border_hover);
+}
+PLSScheduleCombox[type="Ty_On"] {
+	background-color: var(--input_bg_focus);
+	border-color: var(--input_border_focus);
+}
+PLSScheduleCombox[type="Ty_Disabled"] {
+	background-color: var(--input_bg);
+	border-color: var(--input_bg);
+}
+PLSScheduleCombox QLabel {
+	font-size: 14px;
+	font-weight: normal;
+    background-color: transparent;
+}
+PLSScheduleCombox #scheduleLabel1 {
+	min-width: 12px;
+    max-width: 12px;
+	min-height:  1px;
+    max-height:  1px;
+    background-color: transparent;
+}
+PLSScheduleCombox #scheduletTitleLabel {
+	padding-left: 0px;
+    background-color: transparent;
+}
+PLSScheduleCombox #dropLabel {
+	min-width: var(--input_height);
+    max-width: var(--input_height);
+	min-height: 40px;
+    max-height: 40px;
+	margin: 0px;
+	padding: 0px;
+	border: none;
+	background-color: transparent;
+}
+PLSScheduleCombox::drop-down {
+	width: var(--input_height);
+	border: none;
+	border-left: 1px solid var(--grey6);
+}
+PLSScheduleCombox::down-arrow {
+	qproperty-alignment: AlignTop;
+	image: url(theme:Light/collapse.svg);
+	width: 100%;
+}
+PLSScheduleCombox #scheduleListWidget {
+	background-color: var(--bg_base);
+	border: 1px solid var(--border_color);
+    border-radius: var(--border_radius);
+    outline: none;
+	margin: 0px;
+	padding: 0px;
+}
+PLSScheduleCombox #scheduleListWidget::item {
+	margin: 0px;
+	padding: 0px;
+	border: none;
+	outline: none;
+	background-color: var(--bg_base);
+	border-radius: var(--border_radius);
+}
+PLSScheduleCombox QMenu {
+	background-color: var(--bg_base);
+	border: none;
+	border-radius: var(--border_radius);
+	min-width: 10px;
+	max-width: 999999px;
+	padding:0px;
+}
+PLSScheduleCombox QMenu::item {    background-color: transparent;
+	padding:0px;
+	min-height: 10px;
+	max-height: 4000px;
+	font-size: 14px;
+	border: none;
+}
+PLSScheduleComboxItem QLabel {
+	font-size:  14px;
+	font-weight: normal;
+    background-color: transparent;
+}
+PLSScheduleComboxItem #imgLabel {
+	margin: 0px;
+	padding: 0px;
+}
+PLSScheduleComboxItem #imgLabel[loading="true"] {
+	min-height: 24px;
+	max-height: 24px;
+	min-width: 24px;
+	max-width: 24px;
+    background-color: transparent;
+}
+PLSScheduleComboxItem #imgLabel[loading="false"] {
+	min-height: 34px;
+	max-height: 34px;
+	min-width: 34px;
+	max-width: 34px;
+    background-color: transparent;
+}
+PLSScheduleComboxItem #iconLabel {
+	image:url("libprism:images/Dark/schedule/ic-badge-test.svg");
+    background-color: transparent;
+	min-width:  34px;
+    max-width:  34px;
+	min-height:  16px;
+    max-height:  16px;
+	margin-top: 2px;
+}
+PLSScheduleComboxItem #detailLabel {
+	font-size: 12px;
+	font-weight: normal;
+	color: var(--text);
+}
+PLSScheduleComboxItem #rightImageLabel {
+	min-height: 22px;
+	max-height: 22px;
+	min-width: 22px;
+	max-width: 22px;
+	image:url("libprism:images/Dark/schedule/ic-source-lock-normal.svg");
+}
+PLSScheduleCombox #scheduleListWidget:focus {
+	outline: none;
+}
+PLSScheduleComboxItem #bgWidget > .QWidget {    background-color: transparent;
+}
+PLSScheduleComboxItem #bgWidget,
+PLSScheduleComboxItem #bgWidget:disabled {
+	background-color: var(--bg_base);
+	border: 1px solid transparent;
+	border-radius: var(--border_radius);
+}
+PLSScheduleComboxItem #bgWidget:hover,
+PLSScheduleComboxItem #bgWidget:pressed {
+	background-color: var(--list_item_bg_hover);
+	border-color: var(--highlight_color);
+}
+PLSScheduleComboxItem #bgWidget[selected="true"] {
+	background-color: var(--list_item_bg_selected);
+	border-color: var(--highlight_color);
+}
+PLSScheduleComboxItem #bgWidget[status="header"]  {
+	background-color: var(--bg_window);
+	border-color: transparent;
+}
+PLSScheduleComboxItem #bgWidget[status="header"] QLabel {
+    font-size:  12px;
+	font-weight: bold;
+}

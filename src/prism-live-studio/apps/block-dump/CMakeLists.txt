@@ -1,0 +1,5 @@
+add_executable(prism-block-dump WIN32 main.cpp)
+target_link_libraries(prism-block-dump PRIVATE dbghelp)
+set_target_properties(prism-block-dump PROPERTIES FOLDER "prism/apps")
+copy_to_obs_bin(prism-block-dump)
+install(TARGETS prism-block-dump RUNTIME DESTINATION "${OBS_EXECUTABLE_DESTINATION}" COMPONENT Runtime)
