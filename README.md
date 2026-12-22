@@ -355,7 +355,7 @@ PRISM Live Studio 6.0.0 Beta is based on OBS Studio 32.2.2 and is currently avai
 
 PRISM Live Studio is licensed under the GNU General Public License version 2. See [COPYING](COPYING).
 
-Some bundled third-party plugins have been modified for PRISM Live Studio (last modified: 2026-12-17).
+OBS Studio and some bundled third-party plugins have been modified for PRISM Live Studio (last modified: 2026-12-17).
 
 The application overlay, libraries and plugins are under `src/prism-live-studio/`. Changes to pinned OBS sources are distributed as patches in `src/prism-live-studio/patches/`.
 
