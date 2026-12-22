@@ -3,7 +3,8 @@
 
 ## Versions
 
-- [6.0.5 Hotfix](#605-hotfix) — Latest
+- [6.0.6](#606) — Latest
+- [6.0.5 Hotfix](#605-hotfix) 
 - [6.0.5](#605)
 - [6.0.4](#604)
 - [6.0.3 Beta](#603-beta)
@@ -18,6 +19,43 @@
 - The standalone PRISM Lens app will remain installed, but its previous capture-device connection method is not supported in PRISM Live Studio v6.0. To use Lens effects such as face retouching, add a Lens Filter to a camera source within PRISM Live Studio and configure the effects again.
 - PRISM Live Studio v6.0 introduces a new interface and workflow. Allow time to review your migrated scenes, configure Lens effects, and test your streaming setup before your next broadcast.
 - If needed, you can reinstall the previous version from the PRISM website.
+
+## 6.0.6
+
+### Downloads
+
+- [PRISM Live Studio 6.0.6 for Windows](https://resource-prismlive.pstatic.net/202612221054/PrismLiveStudio_Setup_x64_6.0.6.158.exe)
+
+### New Features
+
+- Added All PRISM Features, a categorized view with feature names and descriptions for finding and opening PRISM features.
+- Added Customize Sidebar to choose which features appear in the sidebar, reorder them by dragging, and add or arrange dividers.
+- Added Remote Control support through the PRISM mobile app for controlling PC streaming, recording, scene switching, and source visibility, with a dedicated window for managing the connection.
+- Added a horizontal channel layout in PRISM Streaming, with channel cards that automatically wrap to fit the panel width.
+- Added viewer and like counts to My Channel cards for supported platforms.
+
+### Changes
+
+- Changed Dual Output canvas selection and orientation indicators to distinguish Main Canvas from Dual Output and show landscape, portrait, or 1:1 labels and icons based on the effective output resolution.
+- Updated Dual Output canvas and statistics window titles to reflect the output orientation. The canvas window also displays the effective output resolution and platform information.
+- Updated the Lens settings panel so you can dock it or use it as a floating window. Applied effects remain active when the panel is hidden.
+- Removed Output Setting Guide from non-B2B channels. B2B channels retain a dedicated guide displaying the current service's recommended output settings.
+- Removed Take a Photo from live information windows while retaining local image selection, cropping, and cover uploads.
+- Reorganized Background Template categories, removing PRISM and FREE categories and history entries for retired templates.
+- Updated KICK category search and related guidance, and improved error messages for stream preparation failures.
+- Improved history replay when reopening All Chat after it has been hidden, displaying retained messages in batches.
+- Optimized resource loading and processing overhead for Background Template, Sticker, Viewer Count Widget, Text Template, Audio Visualizer, and Lens.
+- Improved Contact Us input guidance, text wrapping, and feedback messages.
+- Updated the Windows installation and uninstallation animations.
+
+### Bug Fixes
+
+- Fixed potential crashes when loading certain browser sources.
+- Fixed a potential crash when exiting shortly after startup while web panels were still loading.
+- Fixed a potential crash on exit with scenes containing GDI+ text sources.
+- Fixed an issue where Lens effects could be unavailable and incorrectly report an invalid license on some Windows systems.
+- Fixed an issue where Contact Us could report success while omitting attachments that had been moved or deleted before sending, and improved retry handling after a failed submission.
+- Fixed an issue where the installer could remain unresponsive for an extended period while removing old files during an overwrite installation.
 
 ## 6.0.5 Hotfix
 
